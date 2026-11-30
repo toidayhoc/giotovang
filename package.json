@@ -14,7 +14,8 @@
     "studio": "npm --prefix studio run dev",
     "drafts": "node --env-file=.env scripts/create-drafts.mjs",
     "test": "node --test \"scripts/*.test.mjs\"",
-    "deploy": "npm run build && wrangler deploy"
+    "deploy": "npm run build && wrangler deploy",
+    "form:secret": "node scripts/set-form-secret.mjs"
   },
   "dependencies": {
     "@fontsource-variable/playfair-display": "^5.3.0",

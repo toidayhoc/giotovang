@@ -2,6 +2,7 @@
   "version": "0.0.1",
   "configurations": [
     { "name": "web", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev"], "port": 4321 },
-    { "name": "web-drafts", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev:drafts", "--", "--port", "4322"], "port": 4322 }
+    { "name": "web-drafts", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev:drafts", "--", "--port", "4322"], "port": 4322 },
+    { "name": "worker", "runtimeExecutable": "npx", "runtimeArgs": ["wrangler", "dev", "--port", "8787", "--local-upstream", "localhost:8787", "--upstream-protocol", "http"], "port": 8787 }
   ]
 }

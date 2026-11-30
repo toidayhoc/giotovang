@@ -25,6 +25,7 @@ export const temple = defineType({
     defineField({ name: 'ceremonyDay', title: 'Ngày giỗ, lễ hội (âm lịch)', type: 'string' }),
     defineField({ name: 'summary', title: 'Giới thiệu ngắn', type: 'text', rows: 3, validation: (r) => r.max(300) }),
     defineField({ name: 'sources', title: 'Nguồn', type: 'array', of: [defineArrayMember({ type: 'source' })], validation: (r) => r.required().min(1) }),
+    defineField({ name: 'fromReader', title: 'Do người đọc gửi', type: 'boolean', readOnly: true, hidden: ({ value }) => !value }),
     defineField({ name: 'reviewNote', title: 'Ghi chú cho người duyệt (không hiện trên web)', type: 'text', rows: 3 }),
     defineField({
       name: 'sourcesChecked',

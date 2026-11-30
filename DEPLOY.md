@@ -9,7 +9,7 @@ Site <https://giotonganhvang.schoolsai.work> chạy trên Cloudflare Workers + S
 | Sửa mã | Push lên `main` của `toidayhoc/giotovang` |
 | Publish hoặc gỡ nội dung | Webhook Sanity gọi Deploy Hook `sanity-publish` |
 
-Cấu hình build (Worker → **Settings → Builds**): build `npm run build`, deploy `npx wrangler deploy`, thư mục gốc `/`, token `giotovang build token`, tắt preview builds. Phiên bản Node lấy từ `.nvmrc`. Không cần `SANITY_WRITE_TOKEN` trên Cloudflare.
+Cấu hình build (Worker → **Settings → Builds**): build `npm run build`, deploy `npx wrangler deploy`, thư mục gốc `/`, token `giotovang build token`, tắt preview builds. Phiên bản Node lấy từ `.nvmrc`. Không cần `SANITY_WRITE_TOKEN` trên Cloudflare. Form gửi nơi thờ dùng secret riêng `SANITY_SUBMIT_TOKEN` (đặt bằng `npm run form:secret`, giữ nguyên qua các lần build).
 
 ## Webhook Sanity
 

@@ -1,14 +1,19 @@
-// Website tĩnh trên Cloudflare Workers + Static Assets (không có mã chạy phía server).
+// Website tĩnh trên Cloudflare Workers + Static Assets. Mã server chỉ xử lý /api/*.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "giotovang",
   "account_id": "9894c19bea61205f902a5f7ab6cda468",
   "compatibility_date": "2026-11-01",
+  "main": "worker/index.js",
   "assets": {
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"],
     "directory": "./dist",
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash"
   },
+  // Mỗi địa chỉ IP được gửi form tối đa 3 lần mỗi phút.
+  "ratelimits": [{ "name": "SUBMIT_LIMIT", "namespace_id": "20261130", "simple": { "limit": 3, "period": 60 } }],
   // Chỉ phục vụ trên domain chính, không mở địa chỉ workers.dev.
   "routes": [{ "pattern": "giotonganhvang.schoolsai.work", "custom_domain": true }],
   "workers_dev": false,

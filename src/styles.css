@@ -106,6 +106,28 @@ h1, h2, h3 { font-family: var(--serif); line-height: 1.22; font-weight: 600; tex
 .temple summary { cursor: pointer; color: #cdb99a; }
 .temple details ul { padding-left: 1.1rem; margin: .4rem 0 0; overflow-wrap: anywhere; }
 
+
+.submit-cta { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; margin: -1rem 0 2.5rem; color: #cdb99a; font-size: .92rem; }
+.dark .submit-cta a { color: var(--gold-soft); }
+
+/* Form */
+.form { padding-block: 2.5rem 3.5rem; }
+.form fieldset { border: 1px solid var(--line); border-radius: .4rem; background: #fffdf8; margin: 0 0 1.5rem; padding: .5rem 1.25rem 1.5rem; min-width: 0; }
+.form legend { font: 600 1.2rem var(--serif); padding-inline: .5rem; }
+.form label { display: block; margin: 1rem 0 .35rem; font-weight: 500; font-size: .92rem; }
+.form input:not([type=checkbox]), .form select, .form textarea { width: 100%; padding: .7rem .8rem; border: 1px solid #b9a57e; border-radius: .25rem; background: #fff; color: var(--text); font: 1rem var(--sans); }
+.form [aria-invalid] { border-color: var(--son) !important; box-shadow: 0 0 0 2px #8c2a1c40; }
+.form .help { margin: .35rem 0 .6rem; color: var(--muted); font-size: .84rem; }
+.form .secondary { padding: .45rem 1rem; border: 1px solid var(--gold-ink); border-radius: 2rem; background: transparent; color: var(--gold-ink); font: .85rem var(--sans); cursor: pointer; }
+.form .check { display: flex; gap: .65rem; align-items: flex-start; font-weight: 400; }
+.form .check input { margin-top: .35rem; width: 1.05rem; height: 1.05rem; accent-color: var(--son); }
+.form button[type=submit] { font: 600 1rem var(--sans); cursor: pointer; }
+.form button:disabled { opacity: .6; cursor: progress; }
+.form-status { color: var(--son); font-weight: 500; }
+.form-status:empty { display: none; }
+.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); column-gap: 1rem; }
+.trap { position: absolute; left: -999rem; }
+
 /* Ảnh tư liệu */
 .gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
 .gallery figure { margin: 0; display: flex; flex-direction: column; background: var(--paper); border: 1px solid var(--line); padding: .6rem; box-shadow: 0 .6rem 1.6rem -1.2rem #3a120d88; }

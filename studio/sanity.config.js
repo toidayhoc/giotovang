@@ -11,7 +11,18 @@ const structure = (S) =>
     .items([
       S.listItem().title('Trang chủ').id('homeSettings').child(S.document().schemaType('homeSettings').documentId('homeSettings')),
       S.divider(),
-      ...S.documentTypeListItems().filter((item) => item.getId() !== 'homeSettings'),
+      S.listItem()
+        .title('Chờ duyệt: người đọc gửi')
+        .id('pendingTemples')
+        .child(
+          S.documentTypeList('temple')
+            .title('Chờ duyệt')
+            .filter('_type == "temple" && fromReader == true && sourcesChecked != true')
+            .apiVersion(SANITY.apiVersion),
+        ),
+      S.listItem().title('Liên hệ người gửi (riêng tư)').id('submissions').child(S.documentTypeList('submission').title('Liên hệ người gửi')),
+      S.divider(),
+      ...S.documentTypeListItems().filter((item) => !['homeSettings', 'submission'].includes(item.getId())),
     ]);
 
 export default defineConfig({
@@ -22,10 +33,14 @@ export default defineConfig({
   plugins: [structureTool({ structure }), visionTool()],
   schema: {
     types: schemaTypes,
-    templates: (templates) => templates.filter(({ schemaType }) => schemaType !== 'homeSettings'),
+    templates: (templates) => templates.filter(({ schemaType }) => !['homeSettings', 'submission'].includes(schemaType)),
   },
   document: {
-    actions: (prev, { schemaType }) =>
-      schemaType === 'homeSettings' ? prev.filter(({ action }) => !['duplicate', 'delete', 'unpublish'].includes(action)) : prev,
+    actions: (prev, { schemaType }) => {
+      if (schemaType === 'homeSettings') return prev.filter(({ action }) => !['duplicate', 'delete', 'unpublish'].includes(action));
+      // Liên hệ người gửi chỉ để xem và xoá.
+      if (schemaType === 'submission') return prev.filter(({ action }) => action === 'delete');
+      return prev;
+    },
   },
 });

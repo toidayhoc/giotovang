@@ -43,6 +43,28 @@ node scripts/make-hero-video.mjs
 
 Dữ liệu ban đầu của bản đồ và ảnh nằm trong `content/temples.json`, `content/photos.json`. Sau khi đã tạo trong Sanity, sửa trong Studio.
 
+## Form gửi nơi thờ Tổ
+
+Trang `/gui-noi-tho/` gửi tới `/api/noi-tho` (mã trong `worker/`). Mỗi lần gửi tạo một **bản nháp** nơi thờ và một tài liệu liên hệ riêng tư.
+
+Duyệt trong Studio:
+
+1. Mở **Chờ duyệt: người đọc gửi**.
+2. Xác minh nguồn và địa chỉ. Người gửi nằm ở **Liên hệ người gửi (riêng tư)**.
+3. Bổ sung **Toạ độ** nếu thiếu, sửa nội dung, bật ô xác nhận rồi **Publish**. Bản đồ tự cập nhật.
+
+Không đạt thì xoá bản nháp và tài liệu liên hệ. Thông tin cá nhân chỉ để ở tài liệu liên hệ, không chép vào nơi thờ (kể cả ô ghi chú), vì nơi thờ đã Publish đọc được công khai.
+
+Chống spam: ô bẫy, chỉ nhận từ chính domain, 3 lần mỗi phút cho mỗi IP, tối đa 100 nháp chờ duyệt.
+
+Bật form (một lần, sau khi Worker đã deploy):
+
+```bash
+npm run form:secret
+```
+
+Lệnh tạo token Sanity `giotovang-form` và lưu thẳng thành secret `SANITY_SUBMIT_TOKEN` của Worker.
+
 ## Tạo nháp bằng script
 
 Mỗi bài là một tệp trong `content/drafts/`:

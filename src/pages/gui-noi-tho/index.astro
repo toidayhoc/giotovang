@@ -1,0 +1,145 @@
+---
+import { SITE_NAME } from '../../../shared/config.js';
+import { PROVINCES } from '../../../shared/provinces.js';
+import { FIELDS } from '../../../shared/submission.js';
+import { TEMPLE_KINDS } from '../../../shared/temples.js';
+import Base from '../../layouts/Base.astro';
+
+const limits = (key: keyof typeof FIELDS) => {
+  const f = FIELDS[key] as { required?: boolean; min?: number; max?: number };
+  return { name: key, id: key, required: f.required, minlength: f.min, maxlength: f.max };
+};
+---
+
+<Base title={`Gửi thông tin nơi thờ Tổ nghề kim hoàn | ${SITE_NAME}`} description="Gửi thông tin nhà thờ Tổ, đình, đền, miếu thờ Tổ nghề kim hoàn để bổ sung vào bản đồ sau khi ban quản trị kiểm chứng.">
+  <div class="page-head">
+    <div class="narrow">
+      <p class="eyebrow"><a href="/#ban-do">Bản đồ</a></p>
+      <h1>Gửi thông tin nơi thờ Tổ nghề</h1>
+      <p>Ban quản trị kiểm chứng rồi mới đưa lên bản đồ.</p>
+    </div>
+  </div>
+
+  <div class="narrow">
+    <form class="form" method="post" action="/api/noi-tho">
+      <fieldset>
+        <legend>Nơi thờ</legend>
+        <label for="name">Tên nơi thờ *</label>
+        <input {...limits('name')} type="text" placeholder="Ví dụ: Nhà thờ Tổ kim hoàn …" />
+
+        <div class="pair">
+          <div>
+            <label for="kind">Loại *</label>
+            <select id="kind" name="kind" required>
+              <option value="">Chọn loại</option>
+              {TEMPLE_KINDS.map((k) => <option value={k.value}>{k.title}</option>)}
+            </select>
+          </div>
+          <div>
+            <label for="province">Tỉnh, thành *</label>
+            <select id="province" name="province" required>
+              <option value="">Chọn tỉnh, thành</option>
+              {PROVINCES.map((p) => <option>{p}</option>)}
+            </select>
+          </div>
+        </div>
+
+        <label for="address">Địa chỉ *</label>
+        <input {...limits('address')} type="text" placeholder="Số nhà, đường hoặc thôn, phường hoặc xã" />
+
+        <label for="mapLink">Vị trí trên bản đồ</label>
+        <input {...limits('mapLink')} type="text" aria-describedby="mapLink-help" placeholder="16.47889, 107.58729 hoặc liên kết Google Maps" />
+        <p class="help" id="mapLink-help">Toạ độ hoặc liên kết đầy đủ giúp đặt dấu chính xác. Đang đứng tại nơi thờ thì bấm nút dưới.</p>
+        <button class="secondary" type="button" id="locate" hidden>Lấy vị trí tôi đang đứng</button>
+
+        <label for="honoree">Thờ ai</label>
+        <input {...limits('honoree')} type="text" />
+        <label for="ceremonyDay">Ngày giỗ, lễ hội (âm lịch)</label>
+        <input {...limits('ceremonyDay')} type="text" placeholder="Ví dụ: Ngày 7 tháng 2" />
+        <label for="summary">Giới thiệu ngắn</label>
+        <textarea {...limits('summary')} rows="3"></textarea>
+      </fieldset>
+
+      <fieldset>
+        <legend>Nguồn thông tin</legend>
+        <label for="source">Bạn biết thông tin từ đâu? *</label>
+        <input {...limits('source')} type="text" placeholder="Ví dụ: Ban quản lý nơi thờ, bia đá, bài báo …" />
+        <label for="sourceUrl">Liên kết nguồn (nếu có)</label>
+        <input {...limits('sourceUrl')} type="url" placeholder="https://" />
+      </fieldset>
+
+      <fieldset>
+        <legend>Người gửi (không hiện trên web)</legend>
+        <div class="pair">
+          <div>
+            <label for="senderName">Tên của bạn *</label>
+            <input {...limits('senderName')} type="text" autocomplete="name" />
+          </div>
+          <div>
+            <label for="senderContact">Điện thoại hoặc email *</label>
+            <input {...limits('senderContact')} type="text" />
+          </div>
+        </div>
+        <label class="check">
+          <input type="checkbox" name="consent" value="yes" required />
+          <span>Tôi đồng ý để ban quản trị lưu và dùng thông tin liên hệ này để xác minh.</span>
+        </label>
+      </fieldset>
+
+      <div class="trap" aria-hidden="true">
+        <label>Để trống ô này <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+      </div>
+
+      <p class="form-status" role="alert"></p>
+      <button class="button" type="submit">Gửi thông tin</button>
+    </form>
+  </div>
+</Base>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('.form');
+  const status = form?.querySelector<HTMLElement>('.form-status');
+  const locate = document.querySelector<HTMLButtonElement>('#locate');
+  const mapLink = document.querySelector<HTMLInputElement>('#mapLink');
+
+  if (locate && mapLink && 'geolocation' in navigator) {
+    locate.hidden = false;
+    locate.addEventListener('click', () => {
+      locate.textContent = 'Đang lấy vị trí…';
+      navigator.geolocation.getCurrentPosition(
+        ({ coords }) => {
+          mapLink.value = `${coords.latitude.toFixed(5)}, ${coords.longitude.toFixed(5)}`;
+          locate.textContent = 'Đã điền vị trí';
+        },
+        () => (locate.textContent = 'Không lấy được vị trí, hãy dán liên kết'),
+        { enableHighAccuracy: true, timeout: 15000 },
+      );
+    });
+  }
+
+  if (form && status) {
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const button = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+      button.disabled = true;
+      status.textContent = 'Đang gửi…';
+      form.querySelectorAll('[aria-invalid]').forEach((e) => e.removeAttribute('aria-invalid'));
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          headers: { Accept: 'application/json' },
+          body: new URLSearchParams(new FormData(form) as unknown as Record<string, string>),
+        });
+        const result = await response.json();
+        if (result.ok) return location.assign('/gui-noi-tho/da-nhan/');
+        const errors = Object.entries((result.errors ?? {}) as Record<string, string>);
+        status.textContent = [result.message, ...errors.map(([, text]) => text)].join(' ');
+        errors.forEach(([name]) => form.querySelector(`[name="${name}"]`)?.setAttribute('aria-invalid', 'true'));
+        form.querySelector<HTMLElement>('[aria-invalid]')?.focus();
+      } catch {
+        status.textContent = 'Không gửi được. Kiểm tra mạng rồi thử lại.';
+      }
+      button.disabled = false;
+    });
+  }
+</script>
