@@ -62,7 +62,7 @@ Chống spam: ô bẫy, chỉ nhận từ chính domain, 3 lần mỗi phút cho
 | Khi nào | Nội dung |
 |---|---|
 | Có người gửi | Tên, tỉnh thành, địa chỉ, link tới mục chờ duyệt |
-| 07:00 mỗi ngày, nếu còn mục chưa đăng | Danh sách mục chờ duyệt |
+| 07:00 mỗi ngày, khi còn mục chưa đăng | Danh sách mục chờ duyệt |
 | Không lưu được vào Sanity | Toàn bộ nội dung form, để nhập tay |
 | Sáng không đọc được hàng chờ | Cảnh báo để mở Studio kiểm tra |
 
@@ -72,7 +72,7 @@ Gửi bằng Cloudflare Email Routing của `toidayhoc.com`, từ `giotovang@toi
 npx wrangler secret put NOTIFY_TO
 ```
 
-Thử lịch nhắc trên máy (`npx wrangler dev`): mở `/cdn-cgi/handler/scheduled`. Email chỉ được mô phỏng, không gửi thật.
+Lịch nhắc dùng hẹn giờ của Durable Object `Reminder` (tài khoản Free đã hết lượt cron): bắt đầu khi có mục mới, tự dừng khi hết mục chờ. Mục tạo thẳng trong Studio không khởi động lịch nhắc. Trên máy (`npx wrangler dev`) email chỉ được mô phỏng, không gửi thật.
 
 Bật form (một lần, sau khi Worker đã deploy):
 

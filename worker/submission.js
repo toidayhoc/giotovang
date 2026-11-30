@@ -61,7 +61,7 @@ const page = (title, items) =>
 export const handleSubmission = async (
   request,
   env,
-  { fetcher = fetch, id = () => crypto.randomUUID().replaceAll('-', '').slice(0, 20), mail = async () => false, waitUntil = () => {} } = {},
+  { fetcher = fetch, id = () => crypto.randomUUID().replaceAll('-', '').slice(0, 20), mail = async () => false, schedule = async () => {}, waitUntil = () => {} } = {},
 ) => {
   const url = new URL(request.url);
   const wantsJson = (request.headers.get('Accept') ?? '').includes('application/json');
@@ -110,5 +110,6 @@ export const handleSubmission = async (
   }
   // Gửi email sau khi đã trả lời, người gửi không phải chờ.
   waitUntil(mail(`Mới chờ duyệt: ${data.name}`, newEntryText(data)));
+  waitUntil(schedule().catch((error) => console.error('schedule failed:', error.message)));
   return done();
 };

@@ -16,8 +16,9 @@
   "ratelimits": [{ "name": "SUBMIT_LIMIT", "namespace_id": "20261130", "simple": { "limit": 3, "period": 60 } }],
   // Email báo cho admin (hộp thư nhận đặt trong secret NOTIFY_TO).
   "send_email": [{ "name": "NOTIFY" }],
-  // 07:00 giờ Việt Nam mỗi ngày: nhắc mục chờ duyệt.
-  "triggers": { "crons": ["0 0 * * *"] },
+  // Hẹn giờ nhắc mục chờ duyệt (xem worker/reminder.js).
+  "durable_objects": { "bindings": [{ "name": "REMINDER", "class_name": "Reminder" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Reminder"] }],
   // Chỉ phục vụ trên domain chính, không mở địa chỉ workers.dev.
   "routes": [{ "pattern": "giotonganhvang.schoolsai.work", "custom_domain": true }],
   "workers_dev": false,

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { buildMime, createMailer, FROM } from '../worker/notify.js';
-import { remind } from '../worker/reminder.js';
+import { arm, nextMorning, onAlarm, remind } from '../worker/reminder.js';
 import { handleSubmission } from '../worker/submission.js';
 
 const decode = (b64) => Buffer.from(b64, 'base64').toString('utf8');
@@ -26,21 +26,22 @@ test('chưa đặt hộp thư thì không gửi; lỗi gửi không làm hỏng 
 });
 
 const ORIGIN = 'https://giotonganhvang.schoolsai.work';
-const submit = (env, fetcher, mail, waitUntil) =>
+const submit = (env, fetcher, mail, waitUntil, schedule) =>
   handleSubmission(
     new Request(`${ORIGIN}/api/noi-tho`, {
       method: 'POST',
       headers: { Origin: ORIGIN, Accept: 'application/json', 'Content-Type': 'application/x-www-form-urlencoded' },
       body: new URLSearchParams({ name: 'Nơi thờ thử', kind: 'nha-tho', province: 'Huế', address: 'Địa chỉ thử nghiệm', source: 'Nguồn thử', senderName: 'Người Thử', senderContact: 'thu@example.com', consent: 'yes' }).toString(),
     }),
-    env, { fetcher, mail, waitUntil },
+    env, { fetcher, mail, waitUntil, ...(schedule && { schedule }) },
   );
 
 test('lưu được thì báo email, không kèm thông tin liên hệ', async () => {
-  const box = mailbox(); const tasks = [];
-  const response = await submit({ SANITY_SUBMIT_TOKEN: 't' }, async (url) => Response.json(url.includes('/query/') ? { result: 0 } : {}), box.mail, (t) => tasks.push(t));
+  const box = mailbox(); const tasks = []; let scheduled = 0;
+  const response = await submit({ SANITY_SUBMIT_TOKEN: 't' }, async (url) => Response.json(url.includes('/query/') ? { result: 0 } : {}), box.mail, (t) => tasks.push(t), async () => scheduled++);
   await Promise.all(tasks);
   assert.equal(response.status, 200);
+  assert.equal(scheduled, 1);
   assert.equal(box.sent.length, 1);
   assert.match(box.sent[0].subject, /Mới chờ duyệt/);
   assert.match(box.sent[0].text, /structure\/pendingTemples/);
@@ -74,4 +75,23 @@ test('nhắc việc: chỉ gửi khi còn mục chưa đăng', async () => {
   const broken = mailbox();
   await remind({ SANITY_SUBMIT_TOKEN: 't' }, broken.mail, async () => new Response('', { status: 401 }));
   assert.match(broken.sent[0].subject, /Không kiểm tra được/);
+});
+
+const alarmStore = (alarm = null) => ({ alarm, getAlarm: async function () { return this.alarm; }, setAlarm: async function (t) { this.alarm = t; } });
+
+test('hẹn giờ lúc 07:00 Việt Nam và không dời hẹn đã có', async () => {
+  const now = Date.parse('2026-11-30T08:00:00Z');
+  assert.equal(new Date(nextMorning(now)).toISOString(), '2026-12-01T00:00:00.000Z');
+  assert.equal(new Date(nextMorning(Date.parse('2026-12-01T00:00:00Z'))).toISOString(), '2026-12-02T00:00:00.000Z');
+  const empty = alarmStore(); await arm(empty, now); assert.equal(empty.alarm, nextMorning(now));
+  const set = alarmStore(123); await arm(set, now); assert.equal(set.alarm, 123);
+});
+
+test('còn mục chờ hoặc không đọc được thì hẹn tiếp, hết mục thì dừng', async () => {
+  const now = Date.parse('2026-12-01T00:00:00Z');
+  const run = async (fetcher) => { const store = alarmStore(); await onAlarm(store, { SANITY_SUBMIT_TOKEN: 't' }, mailbox().mail, { now, fetcher }); return store.alarm; };
+  const answer = (drafts) => async () => Response.json({ result: { drafts, published: [] } });
+  assert.equal(await run(answer([{ _id: 'drafts.a', name: 'a', province: 'Huế', _createdAt: '2026-11-30T00:00:00Z' }])), nextMorning(now));
+  assert.equal(await run(async () => new Response('', { status: 500 })), nextMorning(now));
+  assert.equal(await run(answer([])), null);
 });
