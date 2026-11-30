@@ -1,0 +1,51 @@
+---
+import { placeName, statusTitle } from '../../shared/places.js';
+import { formatDate, formatRange } from '../lib/format';
+import type { Ceremony } from '../lib/types';
+
+interface Props {
+  ceremonies: Ceremony[];
+  caption: string;
+}
+const { ceremonies, caption } = Astro.props;
+---
+
+{
+  ceremonies.length === 0 ? (
+    <p class="empty">{caption}: chưa có mục lịch nào được công bố.</p>
+  ) : (
+    <div class="table">
+      <table>
+        <caption>{caption}</caption>
+        <thead>
+          <tr>
+            <th scope="col">Địa điểm</th>
+            <th scope="col">Âm lịch</th>
+            <th scope="col">Dương lịch</th>
+            <th scope="col">Trạng thái</th>
+            <th scope="col">Nguồn và kiểm chứng</th>
+          </tr>
+        </thead>
+        <tbody>
+          {ceremonies.map((c) => (
+            <tr>
+              <th scope="row">{placeName(c.place)}</th>
+              <td>{c.lunarDate}</td>
+              <td>
+                <time datetime={c.solarDate}>{formatRange(c.solarDate, c.solarEndDate)}</time>
+              </td>
+              <td>
+                {statusTitle(c.status)}
+                {c.note && <small>{c.note}</small>}
+              </td>
+              <td>
+                {(c.sources ?? []).map((s) => <span class="source">{s.url ? <a href={s.url}>{s.title}</a> : s.title}</span>)}
+                {c.verifiedAt && <small>Kiểm chứng {formatDate(c.verifiedAt)}</small>}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )
+}

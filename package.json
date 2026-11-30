@@ -1,0 +1,29 @@
+{
+  "name": "giotovang",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "studio": "npm --prefix studio run dev",
+    "drafts": "node --env-file=.env scripts/create-drafts.mjs",
+    "test": "node --test \"scripts/*.test.mjs\""
+  },
+  "dependencies": {
+    "@portabletext/to-html": "^6.0.0",
+    "@portabletext/types": "^4.0.3",
+    "@sanity/client": "^8.17.0",
+    "@sanity/image-url": "^2.2.0",
+    "astro": "^7.4.13"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "sharp": "^0.35.6",
+    "typescript": "^5.9.3"
+  }
+}

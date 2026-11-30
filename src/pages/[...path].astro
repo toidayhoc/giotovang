@@ -1,0 +1,72 @@
+---
+import { SITE_NAME, SITE_URL } from '../../shared/config.js';
+import { placeName } from '../../shared/places.js';
+import CeremonyTable from '../components/CeremonyTable.astro';
+import Base from '../layouts/Base.astro';
+import { getContent } from '../lib/content';
+import { vnDate } from '../lib/format';
+import { renderBody, shareImageUrl, imageUrl } from '../lib/render';
+import type { Ceremony, Post } from '../lib/types';
+
+export async function getStaticPaths() {
+  const { posts, ceremonies } = await getContent();
+  return posts.map((post) => ({ params: { path: post.path }, props: { post, posts, ceremonies } }));
+}
+
+interface Props {
+  post: Post;
+  posts: Post[];
+  ceremonies: Ceremony[];
+}
+const { post, posts, ceremonies } = Astro.props;
+const { year, place } = post.calendar ?? {};
+const rows = ceremonies.filter((c) => (!year || c.year === year) && (!place || c.place === place));
+const caption = ['Lịch lễ', place && `tại ${placeName(place)}`, year && `năm ${year}`].filter(Boolean).join(' ');
+const others = posts.filter((p) => p._id !== post._id).slice(0, 5);
+const share = post.mainImage?.asset ? shareImageUrl(post.mainImage) : undefined;
+const description = post.seoDescription || post.excerpt;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: post.title,
+  description,
+  datePublished: post.publishedAt,
+  dateModified: post._updatedAt,
+  mainEntityOfPage: `${SITE_URL}/${post.path}/`,
+  ...(share && { image: [share] }),
+};
+---
+
+<Base title={post.seoTitle || `${post.title} | ${SITE_NAME}`} description={description} image={share} type="article" jsonLd={jsonLd}>
+  <article>
+    <h1>{post.title}</h1>
+    <p class="meta">Cập nhật <time datetime={post._updatedAt}>{vnDate(post._updatedAt)}</time></p>
+    {post.mainImage?.asset && <img src={imageUrl(post.mainImage, 800, 450)} alt={post.mainImage.alt ?? ''} width="800" height="450" />}
+    {(year || place) && <CeremonyTable ceremonies={rows} caption={caption} />}
+    <Fragment set:html={renderBody(post.body)} />
+    {
+      post.sources?.length ? (
+        <section>
+          <h2>Nguồn tham khảo</h2>
+          <ul>
+            {post.sources.map((s) => <li>{s.url ? <a href={s.url}>{s.title}</a> : s.title}</li>)}
+          </ul>
+        </section>
+      ) : null
+    }
+  </article>
+  {
+    others.length > 0 && (
+      <nav aria-label="Bài khác">
+        <h2>Bài khác</h2>
+        <ul>
+          {others.map((p) => (
+            <li>
+              <a href={`/${p.path}/`}>{p.title}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    )
+  }
+</Base>

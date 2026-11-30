@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://giotonganhvang.schoolsai.work/sitemap.xml
