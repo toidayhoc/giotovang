@@ -8,15 +8,15 @@ Website tĩnh <https://giotonganhvang.schoolsai.work>: Astro trên Cloudflare Wo
 | Project Sanity | `5f8qkdk3`, dataset `production` (nội dung đã Publish đọc công khai) |
 | Cloudflare | Worker `giotovang`, build `npm run build`, output `dist` |
 
-Chưa nối GitHub và webhook, nên sau khi Publish cần chạy `npm run deploy`: xem [DEPLOY.md](DEPLOY.md).
+Mã nguồn: `toidayhoc/giotovang`. Push lên `main` sẽ tự build và deploy. Webhook Sanity: xem [DEPLOY.md](DEPLOY.md).
 
 ## Quy trình đăng bài
 
 1. Tạo nháp trong Studio, hoặc bằng script (xem dưới).
 2. Kiểm tra nguồn và ngày lễ, bật ô **Tôi đã kiểm tra nguồn và ngày lễ trong bài**.
-3. Bấm **Publish**, rồi build lại site và sitemap (`npm run deploy`, hoặc tự động khi đã nối webhook).
+3. Bấm **Publish**. Webhook gọi Deploy Hook, Cloudflare build lại site và sitemap.
 
-Gỡ bài (Unpublish hoặc Delete) cũng cần build lại.
+Gỡ bài (Unpublish hoặc Delete) cũng kích hoạt build lại.
 
 Ngày lễ chỉ nhập ở mục **Lịch lễ**. Trang chủ và các bài có bật "Chèn bảng lịch lễ" cùng đọc dữ liệu này.
 
