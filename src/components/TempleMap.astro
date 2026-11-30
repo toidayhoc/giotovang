@@ -1,0 +1,109 @@
+---
+import { kindTitle } from '../../shared/temples.js';
+import { HEIGHT, ISLANDS, WIDTH, anchor, markers, vietnamPath } from '../lib/map';
+import type { Temple } from '../lib/types';
+
+interface Props {
+  temples: Temple[];
+}
+const { temples } = Astro.props;
+const pins = markers(temples);
+const directions = (t: Temple) =>
+  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(t.approximate ? t.address : `${t.location.lat},${t.location.lng}`)}`;
+---
+
+<section id="ban-do" class="section dark">
+  <div class="wrap">
+    <header class="section-head">
+      <p class="eyebrow">Bản đồ</p>
+      <h2>Nơi thờ Tổ nghề kim hoàn trên cả nước</h2>
+      <p>
+        {temples.length
+          ? `${temples.length} nơi thờ đã ghi nhận được nguồn. Danh sách còn được bổ sung.`
+          : 'Danh sách nơi thờ đang được kiểm chứng trước khi công bố.'}
+      </p>
+    </header>
+
+    <div class="map-layout">
+      <figure class="map">
+        <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} role="group" aria-label="Bản đồ Việt Nam, đánh dấu các nơi thờ Tổ nghề kim hoàn">
+          <path class="land" d={vietnamPath()} />
+          {ISLANDS.map((island) => (
+            <g class="island">
+              {island.dots.map(([x, y]) => <circle cx={x} cy={y} r="2.6" />)}
+              <text x={island.label[0]} y={island.label[1]} text-anchor="middle">
+                <tspan x={island.label[0]}>Quần đảo {island.name}</tspan>
+                <tspan x={island.label[0]} dy="17">(Việt Nam)</tspan>
+              </text>
+            </g>
+          ))}
+          {pins.map((pin) => (
+            <a
+              class="pin"
+              href={`#${anchor(pin.items[0])}`}
+              data-targets={pin.items.map(anchor).join(' ')}
+              aria-label={`${pin.label}: ${pin.items.map((t) => t.name).join(', ')}`}
+            >
+              <circle class="halo" cx={pin.x} cy={pin.y} r="22" />
+              <circle class="dot" cx={pin.x} cy={pin.y} r="13" />
+              <text class="count" x={pin.x} y={pin.y + 5.5} text-anchor="middle">
+                {pin.items.length}
+              </text>
+              <text class="name" x={pin.x + (pin.side === 'left' ? -22 : 22)} y={pin.y + 6} text-anchor={pin.side === 'left' ? 'end' : 'start'}>
+                {pin.label}
+              </text>
+            </a>
+          ))}
+        </svg>
+        <figcaption>Số trong chấm tròn là số nơi thờ ở khu vực đó. Chọn một chấm để xem chi tiết.</figcaption>
+      </figure>
+
+      {temples.length > 0 && (
+        <ol class="temples">
+          {temples.map((t, i) => (
+            <li id={anchor(t)} class="temple">
+              <span class="number" aria-hidden="true">{i + 1}</span>
+              <div>
+                <p class="tag">{kindTitle(t.kind)} · {t.province}</p>
+                <h3>{t.name}</h3>
+                <p class="address">{t.address}</p>
+                {t.summary && <p>{t.summary}</p>}
+                {(t.honoree || t.ceremonyDay) && (
+                  <dl>
+                    {t.honoree && (<><dt>Thờ</dt><dd>{t.honoree}</dd></>)}
+                    {t.ceremonyDay && (<><dt>Âm lịch</dt><dd>{t.ceremonyDay}</dd></>)}
+                  </dl>
+                )}
+                <p class="links">
+                  <a href={directions(t)} target="_blank" rel="noopener">Chỉ đường</a>
+                  {t.approximate && <span>Vị trí trên bản đồ là gần đúng</span>}
+                </p>
+                {t.sources?.length ? (
+                  <details>
+                    <summary>Nguồn ({t.sources.length})</summary>
+                    <ul>{t.sources.map((s) => <li>{s.url ? <a href={s.url} rel="noopener">{s.title}</a> : s.title}</li>)}</ul>
+                  </details>
+                ) : null}
+              </div>
+            </li>
+          ))}
+        </ol>
+      )}
+    </div>
+  </div>
+</section>
+
+<script>
+  // Rê chuột hoặc chọn một thẻ thì dấu tương ứng trên bản đồ sáng lên, và ngược lại.
+  const pins = [...document.querySelectorAll<SVGAElement>('.pin')];
+  const cards = [...document.querySelectorAll<HTMLElement>('.temple')];
+  const targets = (pin: SVGAElement) => (pin.dataset.targets ?? '').split(' ');
+  const light = (ids: string[]) => {
+    cards.forEach((c) => c.classList.toggle('active', ids.includes(c.id)));
+    pins.forEach((p) => p.classList.toggle('active', targets(p).some((id) => ids.includes(id))));
+  };
+  for (const card of cards)
+    for (const event of ['pointerenter', 'focusin']) card.addEventListener(event, () => light([card.id]));
+  for (const pin of pins)
+    for (const event of ['pointerenter', 'focus', 'click']) pin.addEventListener(event, () => light(targets(pin)));
+</script>

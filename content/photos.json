@@ -1,0 +1,66 @@
+[
+  {
+    "id": "tien-bao-1920",
+    "source": "1.jpg",
+    "order": 1,
+    "title": "Thợ bạc làm việc tại xưởng kim hoàn hiệu Tiến Bảo, phố Hàng Bạc, Hà Nội",
+    "period": "Khoảng 1920–1929",
+    "credit": "Không rõ tác giả",
+    "license": "Phạm vi công cộng",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Th%E1%BB%A3_b%E1%BA%A1c_%C4%91ang_l%C3%A0m_vi%E1%BB%87c_%E1%BB%9F_x%C6%B0%E1%BB%9Fng_kim_ho%C3%A0n,_hi%E1%BB%87u_Ti%E1%BA%BFn_B%E1%BA%A3o_(Bijouterie_Tien_Bao)_t%E1%BA%A1i_H%C3%A0_N%E1%BB%99i,_nh%E1%BB%AFng_n%C4%83m_1920.jpg"
+  },
+  {
+    "id": "le-chau-mat-tien",
+    "source": "2.jpg",
+    "order": 2,
+    "title": "Mặt tiền Hội quán Lệ Châu, đường Trần Hưng Đạo",
+    "period": "2011",
+    "credit": "Thuydaonguyen",
+    "license": "CC BY-SA 3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:L%E1%BB%87_Ch%C3%A2u_h%E1%BB%99i_qu%C3%A1n.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  {
+    "id": "le-chau-chinh-dien",
+    "source": "3.jpg",
+    "order": 3,
+    "title": "Chính điện Lệ Châu Hội Quán",
+    "credit": "Bùi Thụy Đào Nguyên",
+    "license": "CC BY-SA 3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ch%C3%ADnh_%C4%91i%E1%BB%87n_L%E1%BB%87_Ch%C3%A2u_h%E1%BB%99i_qu%C3%A1n.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  {
+    "id": "kim-ngan-san",
+    "source": "6.jpg",
+    "order": 4,
+    "title": "Sân đình Kim Ngân, phố Hàng Bạc, Hà Nội",
+    "period": "2018",
+    "credit": "Christophe95",
+    "license": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kim_Ng%C3%A2n_Temple_2.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "id": "kim-ngan-nghe-da",
+    "source": "5.jpg",
+    "order": 5,
+    "title": "Lối vào đình Kim Ngân với đôi nghê đá",
+    "period": "2018",
+    "credit": "Christophe95",
+    "license": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kim_Ng%C3%A2n_Temple_1.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "id": "hang-bac-2023",
+    "source": "7.jpg",
+    "order": 6,
+    "title": "Phố Hàng Bạc lúc sáng sớm",
+    "period": "2023",
+    "credit": "Benjamin Smith",
+    "license": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hanoi_-_H%C3%A0ng_B%E1%BA%A1c_Street_-_2.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
+]

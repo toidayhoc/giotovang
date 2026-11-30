@@ -1,0 +1,29 @@
+---
+import { vnDate } from '../lib/format';
+import { imageUrl } from '../lib/render';
+import type { Post } from '../lib/types';
+
+interface Props {
+  posts: Post[];
+}
+const { posts } = Astro.props;
+---
+
+<ul class="cards">
+  {posts.map((p) => (
+    <li class="card">
+      <div class="card-image">
+        {p.mainImage?.asset ? (
+          <img src={imageUrl(p.mainImage, 720, 480)} alt={p.mainImage.alt ?? ''} width="720" height="480" loading="lazy" decoding="async" />
+        ) : (
+          <svg viewBox="0 0 120 80" aria-hidden="true"><circle cx="60" cy="40" r="20" /><circle cx="60" cy="40" r="14" /><path d="M8 40h28M84 40h28" /></svg>
+        )}
+      </div>
+      <div class="card-body">
+        {p.publishedAt && <time datetime={p.publishedAt}>{vnDate(p.publishedAt)}</time>}
+        <h3><a href={`/${p.path}/`}>{p.title}</a></h3>
+        <p>{p.excerpt}</p>
+      </div>
+    </li>
+  ))}
+</ul>

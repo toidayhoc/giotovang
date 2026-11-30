@@ -37,3 +37,35 @@ export interface Ceremony {
   verifiedAt: string;
   note?: string;
 }
+
+export interface Temple {
+  _id: string;
+  name: string;
+  kind: string;
+  province: string;
+  address: string;
+  location: { lat: number; lng: number };
+  approximate?: boolean;
+  honoree?: string;
+  ceremonyDay?: string;
+  summary?: string;
+  sources?: Source[];
+}
+
+export interface Photo {
+  _id: string;
+  title: string;
+  image: SanityImage;
+  period?: string;
+  credit: string;
+  license: string;
+  licenseUrl?: string;
+  sourceUrl?: string;
+}
+
+export interface HomeSettings {
+  heroTitle?: string;
+  heroText?: string;
+  heroVideoUrl?: string;
+  heroPoster?: SanityImage;
+}

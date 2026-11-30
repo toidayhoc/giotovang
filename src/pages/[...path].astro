@@ -38,9 +38,14 @@ const jsonLd = {
 ---
 
 <Base title={post.seoTitle || `${post.title} | ${SITE_NAME}`} description={description} image={share} type="article" jsonLd={jsonLd}>
-  <article>
-    <h1>{post.title}</h1>
-    <p class="meta">Cập nhật <time datetime={post._updatedAt}>{vnDate(post._updatedAt)}</time></p>
+  <div class="page-head">
+    <div class="narrow">
+      <p class="eyebrow"><a href="/#bai-viet">Bài viết</a></p>
+      <h1>{post.title}</h1>
+      <p class="meta">Cập nhật <time datetime={post._updatedAt}>{vnDate(post._updatedAt)}</time></p>
+    </div>
+  </div>
+  <article class="narrow prose">
     {post.mainImage?.asset && <img src={imageUrl(post.mainImage, 800, 450)} alt={post.mainImage.alt ?? ''} width="800" height="450" />}
     {(year || place) && <CeremonyTable ceremonies={rows} caption={caption} />}
     <Fragment set:html={renderBody(post.body)} />
@@ -57,7 +62,7 @@ const jsonLd = {
   </article>
   {
     others.length > 0 && (
-      <nav aria-label="Bài khác">
+      <nav class="narrow related" aria-label="Bài khác">
         <h2>Bài khác</h2>
         <ul>
           {others.map((p) => (

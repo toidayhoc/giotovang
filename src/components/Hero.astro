@@ -1,0 +1,47 @@
+---
+import { imageUrl } from '../lib/render';
+import type { HomeSettings } from '../lib/types';
+
+interface Props {
+  home: HomeSettings | null;
+}
+const { home } = Astro.props;
+const title = home?.heroTitle || 'Giỗ Tổ nghề kim hoàn Việt Nam';
+const text = home?.heroText || 'Lịch giỗ Tổ, bản đồ nơi thờ Tổ nghề vàng, tư liệu và bài viết có ghi nguồn.';
+const video = home?.heroVideoUrl || '/media/hero.mp4';
+const poster = home?.heroPoster?.asset ? imageUrl(home.heroPoster, 1600, 900) : '/media/hero-poster.jpg';
+---
+
+<section class="hero">
+  <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster={poster} aria-hidden="true">
+    <source src={video} type="video/mp4" />
+  </video>
+  <div class="hero-content wrap">
+    <p class="eyebrow">Uống nước nhớ nguồn</p>
+    <h1>{title}</h1>
+    <p class="lead">{text}</p>
+    <p class="actions">
+      <a class="button" href="#ban-do">Xem bản đồ nơi thờ Tổ</a>
+      <a class="button ghost" href="#bai-viet">Đọc bài viết</a>
+    </p>
+  </div>
+  <button class="video-toggle" type="button" hidden>Dừng video</button>
+</section>
+
+<script>
+  const video = document.querySelector<HTMLVideoElement>('.hero-video');
+  const button = document.querySelector<HTMLButtonElement>('.video-toggle');
+  if (video && button) {
+    const sync = () => (button.textContent = video.paused ? 'Chạy video' : 'Dừng video');
+    video.addEventListener('play', sync);
+    video.addEventListener('pause', sync);
+    button.addEventListener('click', () => (video.paused ? video.play() : video.pause()));
+    // Người đã tắt hiệu ứng chuyển động trong máy thì chỉ thấy ảnh đầu.
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      video.removeAttribute('autoplay');
+      video.pause();
+    }
+    button.hidden = false;
+    sync();
+  }
+</script>

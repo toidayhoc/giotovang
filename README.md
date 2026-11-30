@@ -20,6 +20,29 @@ Gỡ bài (Unpublish hoặc Delete) cũng kích hoạt build lại.
 
 Ngày lễ chỉ nhập ở mục **Lịch lễ**. Trang chủ và các bài có bật "Chèn bảng lịch lễ" cùng đọc dữ liệu này.
 
+## Trang chủ
+
+| Phần | Sửa ở Studio |
+|---|---|
+| Banner video | **Trang chủ**: tiêu đề, video MP4, ảnh chờ. Để trống video thì dùng `public/media/hero.mp4` |
+| Bản đồ nơi thờ Tổ | **Nhà thờ Tổ (bản đồ)**: địa chỉ, toạ độ, nguồn. Ô ghi chú người duyệt không hiện trên web |
+| Hình ảnh tư liệu | **Ảnh tư liệu**: ảnh, tác giả, giấy phép. Giữ nguyên ghi công với ảnh Creative Commons |
+| Bài viết | **Bài viết** |
+
+Xem trước cả bản nháp trên máy (cần `.env`):
+
+```bash
+npm run dev:drafts
+```
+
+Dựng lại video banner mặc định (cần ffmpeg):
+
+```bash
+node scripts/make-hero-video.mjs
+```
+
+Dữ liệu ban đầu của bản đồ và ảnh nằm trong `content/temples.json`, `content/photos.json`. Sau khi đã tạo trong Sanity, sửa trong Studio.
+
 ## Tạo nháp bằng script
 
 Mỗi bài là một tệp trong `content/drafts/`:

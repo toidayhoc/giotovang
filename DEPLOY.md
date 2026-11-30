@@ -21,7 +21,7 @@ Cấu hình build (Worker → **Settings → Builds**): build `npm run build`, d
 | URL | URL của Deploy Hook `sanity-publish` trong Cloudflare |
 | Dataset | `production` |
 | Trigger on | Create, Update, Delete |
-| Filter | `_type in ["post", "ceremony"]` |
+| Filter | `_type in ["post", "ceremony", "temple", "photo", "homeSettings"]` |
 | HTTP method | `POST` |
 | Drafts, Versions | Tắt |
 

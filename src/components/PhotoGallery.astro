@@ -1,0 +1,71 @@
+---
+import { imageUrl } from '../lib/render';
+import type { Photo } from '../lib/types';
+
+interface Props {
+  photos: Photo[];
+}
+const { photos } = Astro.props;
+---
+
+<section id="tu-lieu" class="section paper-deep">
+  <div class="wrap">
+    <header class="section-head">
+      <p class="eyebrow">Tư liệu</p>
+      <h2>Hình ảnh tư liệu</h2>
+      <p>Xưởng thợ xưa, phố nghề và nơi thờ Tổ. Mỗi ảnh ghi rõ tác giả và giấy phép.</p>
+    </header>
+    {photos.length === 0 ? (
+      <p class="empty">Ảnh tư liệu đang được sưu tầm và kiểm tra quyền sử dụng.</p>
+    ) : (
+      <div class="gallery">
+        {photos.map((p, i) => (
+          <figure>
+            <a class="shot" href={imageUrl(p.image, 1600)} data-caption={[p.title, p.period].filter(Boolean).join(', ')}>
+              <img
+                src={imageUrl(p.image, i === 0 ? 1200 : 700, i === 0 ? 900 : 525)}
+                alt={p.title}
+                width={i === 0 ? 1200 : 700}
+                height={i === 0 ? 900 : 525}
+                loading="lazy"
+                decoding="async"
+              />
+            </a>
+            <figcaption>
+              <strong>{p.title}</strong>
+              <small>
+                {p.period && `${p.period} · `}
+                {p.sourceUrl ? <a href={p.sourceUrl} rel="noopener">{p.credit}</a> : p.credit}
+                {' · '}
+                {p.licenseUrl ? <a href={p.licenseUrl} rel="license noopener">{p.license}</a> : p.license}
+              </small>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    )}
+  </div>
+  <dialog class="lightbox" aria-label="Xem ảnh lớn">
+    <form method="dialog"><button>Đóng</button></form>
+    <img alt="" />
+    <p></p>
+  </dialog>
+</section>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('.lightbox');
+  const image = dialog?.querySelector('img');
+  const caption = dialog?.querySelector('p');
+  if (dialog && image && caption) {
+    document.querySelectorAll<HTMLAnchorElement>('.shot').forEach((link) =>
+      link.addEventListener('click', (event) => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+        event.preventDefault();
+        image.src = link.href;
+        image.alt = caption.textContent = link.dataset.caption ?? '';
+        dialog.showModal();
+      }),
+    );
+    dialog.addEventListener('click', (event) => event.target === dialog && dialog.close());
+  }
+</script>

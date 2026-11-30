@@ -1,0 +1,82 @@
+[
+  {
+    "id": "dinh-kim-ngan", "name": "Đình Kim Ngân", "kind": "dinh", "province": "Hà Nội",
+    "address": "42–44 Hàng Bạc, phường Hoàn Kiếm, Hà Nội", "location": { "lat": 21.03413, "lng": 105.85290 }, "approximate": false,
+    "honoree": "Ông tổ Bách Nghệ, gắn với nghề vàng bạc phố Hàng Bạc",
+    "summary": "Ngôi đình trên phố Hàng Bạc, nơi gắn với nghề vàng bạc của đất kinh kỳ.",
+    "sources": [
+      { "title": "VietnamPlus: Khánh thành đình thờ ông tổ Bách Nghệ ở Hà Nội", "url": "https://www.vietnamplus.vn/khanh-thanh-dinh-tho-ong-to-bach-nghe-o-ha-noi-post85332.vnp" },
+      { "title": "OpenStreetMap (toạ độ)", "url": "https://www.openstreetmap.org/?mlat=21.03413&mlon=105.85290" }
+    ],
+    "reviewNote": "VietnamPlus (2011) ghi đình thờ ông tổ Bách Nghệ, không ghi riêng tổ nghề kim hoàn. Nguồn khác nói đình cũng thờ tổ nghề vàng bạc; cần xác nhận."
+  },
+  {
+    "id": "den-dong-xam", "name": "Đền Đồng Xâm (thờ Tổ nghề chạm bạc)", "kind": "den", "province": "Hưng Yên",
+    "address": "Làng chạm bạc Đồng Xâm, xã Trà Giang, Hưng Yên (trước thuộc tỉnh Thái Bình)", "location": { "lat": 20.397, "lng": 106.421 }, "approximate": true,
+    "honoree": "Cụ Nguyễn Kim Lâu", "ceremonyDay": "Lễ hội đầu tháng 4 âm lịch",
+    "summary": "Cụ Nguyễn Kim Lâu được tôn là người truyền nghề chạm kim khí cho làng từ thế kỷ 15.",
+    "sources": [
+      { "title": "Người Quan Sát: Đồng Xâm, tinh hoa chạm bạc hơn 600 năm", "url": "https://nguoiquansat.vn/dong-xam-tinh-hoa-cham-bac-hon-600-nam-291021.html" }
+    ],
+    "reviewNote": "Toạ độ chỉ ở mức huyện Kiến Xương cũ. Cần lấy toạ độ chính xác của đền."
+  },
+  {
+    "id": "nha-tho-to-ke-mon", "name": "Nhà thờ Tổ kim hoàn làng Kế Môn", "kind": "nha-tho", "province": "Huế",
+    "address": "Tổ dân phố Kế Môn, phường Phong Phú, Huế", "location": { "lat": 16.68940, "lng": 107.40430 }, "approximate": false,
+    "summary": "Kế Môn là làng thợ kim hoàn lâu đời ở xứ Huế.",
+    "sources": [
+      { "title": "OpenStreetMap: Nhà Thờ Tổ Kim Hoàn, Kế Môn", "url": "https://www.openstreetmap.org/?mlat=16.68940&mlon=107.40430" },
+      { "title": "VOV5: Ke Mon jewelry making village", "url": "https://vov5.vov.gov.vn/village-life/ke-mon-jewelry-making-village-in-hue-imperial-city-1679721.vov5" }
+    ],
+    "reviewNote": "Địa điểm lấy từ OpenStreetMap. Chưa có bài báo nêu địa chỉ nhà thờ này; nên xác nhận với địa phương."
+  },
+  {
+    "id": "tu-duong-chua-ong", "name": "Nhà thờ Tổ nghề kim hoàn (Từ đường tộc Kim Hoàn)", "kind": "nha-tho", "province": "Huế",
+    "address": "Đường Chùa Ông, phường Phú Xuân, Huế", "location": { "lat": 16.47889, "lng": 107.58729 }, "approximate": true,
+    "honoree": "Hai Tổ sư Cao Đình Độ và Cao Đình Hương",
+    "summary": "Nơi giới thợ kim hoàn tưởng niệm hai vị Tổ sư họ Cao tại khu phố cổ Gia Hội.",
+    "sources": [
+      { "title": "Văn hoá Tâm linh: Nhà thờ Tổ nghề kim hoàn tại thành phố Huế", "url": "https://vanhoatamlinh.com/nha-tho-to-nghe-kim-hoan-tai-thanh-pho-hue/" }
+    ],
+    "reviewNote": "Số nhà không thống nhất giữa các nguồn (5 hoặc 7) nên chưa ghi. Có nguồn nói nơi đây được xếp hạng di tích quốc gia 1990; cần đối chiếu với mục lăng ở Trường An."
+  },
+  {
+    "id": "lang-to-su-truong-an", "name": "Khu lăng mộ và nhà thờ hai Tổ sư kim hoàn", "kind": "lang", "province": "Huế",
+    "address": "Khu vực Trường An, Huế", "location": { "lat": 16.449, "lng": 107.582 }, "approximate": true,
+    "honoree": "Đệ nhất Tổ sư Cao Đình Độ và Đệ nhị Tổ sư Cao Đình Hương", "ceremonyDay": "Ngày 7 tháng 2",
+    "summary": "Khu lăng mộ và nhà thờ được công nhận di tích cấp quốc gia năm 1990.",
+    "sources": [
+      { "title": "VTC News: Khu lăng mộ nhị vị tổ sư nghề kim hoàn ở Huế", "url": "https://vtcnews.vn/co-gi-trong-khu-lang-mo-nhi-vi-to-su-nghe-kim-hoan-o-co-do-hue-ar867724.html" }
+    ],
+    "reviewNote": "Bài báo chỉ ghi phường Trường An (địa danh năm 2024), không có số nhà. Toạ độ ở mức khu vực."
+  },
+  {
+    "id": "le-chau-hoi-quan", "name": "Lệ Châu Hội Quán", "kind": "hoi-quan", "province": "TP. Hồ Chí Minh",
+    "address": "586 Trần Hưng Đạo, phường Chợ Lớn, TP. Hồ Chí Minh", "location": { "lat": 10.75226, "lng": 106.65521 }, "approximate": false,
+    "honoree": "Hai Tổ sư Cao Đình Độ, Cao Đình Hương cùng các vị tổ họ Trần và họ Huỳnh", "ceremonyDay": "Ngày 6–8 tháng 2",
+    "summary": "Nhà thờ Tổ của thợ kim hoàn Sài Gòn – Chợ Lớn, di tích kiến trúc nghệ thuật quốc gia từ năm 1998.",
+    "sources": [
+      { "title": "Wikipedia tiếng Việt: Hội quán Lệ Châu", "url": "https://vi.wikipedia.org/wiki/H%E1%BB%99i_qu%C3%A1n_L%E1%BB%87_Ch%C3%A2u" },
+      { "title": "Hội Mỹ nghệ Kim hoàn Đá quý TP.HCM: Lễ giỗ tổ", "url": "https://hoikimhoansaigon.vn/le-gio-to-kim-hoan-viet-nam_den-tho-le-chau-hoi-quan/" }
+    ]
+  },
+  {
+    "id": "nha-tho-to-can-tho", "name": "Nhà thờ Tổ kim hoàn Cần Thơ", "kind": "nha-tho", "province": "Cần Thơ",
+    "address": "Lô 14 khu biệt thự Cồn Khương, phường Cái Khế, Cần Thơ", "location": { "lat": 10.0549, "lng": 105.7774 }, "approximate": true,
+    "honoree": "Các Tổ sư họ Cao, họ Trần và họ Huỳnh", "ceremonyDay": "Ngày 11–12 tháng 2",
+    "sources": [
+      { "title": "Báo Cần Thơ: Tín ngưỡng thờ tổ nghề kim hoàn ở Cần Thơ (2017)", "url": "https://baocantho.com.vn/tin-nguong-tho-to-nghe-kim-hoan-o-can-tho-a90207.html" }
+    ],
+    "reviewNote": "Địa chỉ, ngày giỗ lấy từ bản tóm tắt tự động của bài báo năm 2017, chưa đọc được nguyên văn. Phải mở bài kiểm tra trước khi Publish."
+  },
+  {
+    "id": "mieu-kim-hoan-soc-trang", "name": "Miếu Kim Hoàn (Tinh Bảo Miếu)", "kind": "mieu", "province": "Cần Thơ",
+    "address": "34 Lê Lợi, Sóc Trăng, Cần Thơ (trước thuộc tỉnh Sóc Trăng)", "location": { "lat": 9.60867, "lng": 105.97378 }, "approximate": true,
+    "honoree": "Tổ sư lịch đại của nghề kim hoàn", "ceremonyDay": "Ngày 11–12 tháng 2",
+    "summary": "Ngôi miếu hơn trăm năm tuổi của giới thợ kim hoàn tại Sóc Trăng.",
+    "sources": [
+      { "title": "Mia.vn: Miếu Kim Hoàn Sóc Trăng", "url": "https://mia.vn/cam-nang-du-lich/mieu-kim-hoan-soc-trang-tin-nguong-tho-to-nghe-cua-nguoi-hoa-10755" }
+    ],
+    "reviewNote": "Nguồn là trang du lịch. Toạ độ theo đường Lê Lợi."
+  }
+]

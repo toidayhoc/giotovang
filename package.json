@@ -7,6 +7,7 @@
   },
   "scripts": {
     "dev": "astro dev",
+    "dev:drafts": "PREVIEW_DRAFTS=1 astro dev",
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
@@ -16,14 +17,20 @@
     "deploy": "npm run build && wrangler deploy"
   },
   "dependencies": {
+    "@fontsource-variable/playfair-display": "^5.3.0",
+    "@fontsource/be-vietnam-pro": "^5.3.0",
     "@portabletext/to-html": "^6.0.0",
     "@portabletext/types": "^4.0.3",
     "@sanity/client": "^8.17.0",
     "@sanity/image-url": "^2.2.0",
-    "astro": "^7.4.13"
+    "astro": "^7.4.13",
+    "topojson-client": "^3.1.0",
+    "world-atlas": "^2.0.2"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@types/geojson": "^7946.0.16",
+    "@types/topojson-client": "^3.1.5",
     "sharp": "^0.35.6",
     "typescript": "^5.9.3",
     "wrangler": "^4.169.1"
