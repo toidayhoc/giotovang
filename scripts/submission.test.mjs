@@ -19,7 +19,7 @@ const fakeSanity = (pending = 0, status = 200) => {
   return { calls, fetcher };
 };
 
-const post = (fields, { headers = {}, env = { SANITY_SUBMIT_TOKEN: 'test-token' }, sanity = fakeSanity() } = {}) =>
+const post = (fields, { headers = {}, env = { SANITY_SUBMIT_TOKEN: 'test-token' }, sanity = fakeSanity(), mail, waitUntil } = {}) =>
   handleSubmission(
     new Request(`${ORIGIN}/api/noi-tho`, {
       method: 'POST',
@@ -27,7 +27,7 @@ const post = (fields, { headers = {}, env = { SANITY_SUBMIT_TOKEN: 'test-token' 
       body: new URLSearchParams(fields).toString(),
     }),
     env,
-    { fetcher: sanity.fetcher, id: () => 'abc123' },
+    { fetcher: sanity.fetcher, id: () => 'abc123', ...(mail && { mail }), ...(waitUntil && { waitUntil }) },
   );
 
 test('đọc toạ độ từ số và liên kết Google Maps', () => {

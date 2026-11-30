@@ -1,6 +1,9 @@
 // Nhận form "Gửi nơi thờ Tổ": tạo bản nháp trong Sanity, admin duyệt bằng Publish.
 import { SANITY } from '../shared/config.js';
-import { parseLocation, validate } from '../shared/submission.js';
+import { kindTitle } from '../shared/temples.js';
+import { FIELDS, parseLocation, validate } from '../shared/submission.js';
+import { REVIEW_URL } from './notify.js';
+import { querySanity, sanity } from './sanity.js';
 
 const MAX_BODY = 20_000;
 const MAX_PENDING = 100;
@@ -40,19 +43,26 @@ export const buildDocuments = (data, id, now) => {
   return [temple, contact];
 };
 
-const sanity = async (env, fetcher, path, init = {}) => {
-  const response = await fetcher(`https://${SANITY.projectId}.api.sanity.io/v${SANITY.apiVersion}/data/${path}`, {
-    ...init,
-    headers: { Authorization: `Bearer ${env.SANITY_SUBMIT_TOKEN}`, 'Content-Type': 'application/json' },
-  });
-  if (!response.ok) throw new Error(`Sanity ${response.status}`);
-  return response.json();
-};
+// Email báo có mục mới: không kèm thông tin liên hệ.
+const newEntryText = (data) =>
+  `Nơi thờ: ${data.name}\nTỉnh, thành: ${data.province}\nĐịa chỉ: ${data.address}\n\nDuyệt tại: ${REVIEW_URL}`;
+
+// Email dự phòng khi không lưu được: kèm toàn bộ nội dung để không mất.
+const backupText = (data, reason) =>
+  [
+    `Không lưu được vào Sanity (${reason}). Đây là toàn bộ nội dung người đọc gửi, hãy nhập lại trong Studio.`,
+    '',
+    ...Object.entries(FIELDS).filter(([key]) => data[key]).map(([key, field]) => `${field.label}: ${key === 'kind' ? kindTitle(data[key]) : data[key]}`),
+  ].join('\n');
 
 const page = (title, items) =>
   `<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>${title}</title><body style="font-family:system-ui;max-width:36rem;margin:3rem auto;padding:0 1rem"><h1>${title}</h1><ul>${items.map((i) => `<li>${i}</li>`).join('')}</ul><p>Bấm nút Quay lại của trình duyệt để sửa.</p></body></html>`;
 
-export const handleSubmission = async (request, env, { fetcher = fetch, id = () => crypto.randomUUID().replaceAll('-', '').slice(0, 20) } = {}) => {
+export const handleSubmission = async (
+  request,
+  env,
+  { fetcher = fetch, id = () => crypto.randomUUID().replaceAll('-', '').slice(0, 20), mail = async () => false, waitUntil = () => {} } = {},
+) => {
   const url = new URL(request.url);
   const wantsJson = (request.headers.get('Accept') ?? '').includes('application/json');
   // Lỗi chỉ chứa câu chữ cố định của hệ thống, không lặp lại dữ liệu người gửi.
@@ -81,12 +91,9 @@ export const handleSubmission = async (request, env, { fetcher = fetch, id = () 
 
   const { data, errors, ok } = validate(input);
   if (!ok) return fail(422, 'Vui lòng kiểm tra lại thông tin.', errors);
-  if (!env.SANITY_SUBMIT_TOKEN) return fail(503, 'Chức năng gửi thông tin chưa được bật. Vui lòng thử lại sau.');
-
   try {
-    const query = encodeURIComponent('count(*[_type == "temple" && fromReader == true && _id in path("drafts.**")])');
-    const pending = await sanity(env, fetcher, `query/${SANITY.dataset}?perspective=raw&query=${query}`);
-    if (pending.result >= MAX_PENDING) return fail(429, 'Đang có nhiều thông tin chờ duyệt. Vui lòng thử lại sau.');
+    const pending = await querySanity(env, fetcher, 'count(*[_type == "temple" && fromReader == true && _id in path("drafts.**")])');
+    if (pending >= MAX_PENDING) return fail(429, 'Đang có nhiều thông tin chờ duyệt. Vui lòng thử lại sau.');
     const documents = buildDocuments(data, id(), new Date().toISOString());
     // Một giao dịch: cả hai tài liệu cùng được tạo hoặc không tạo gì.
     await sanity(env, fetcher, `mutate/${SANITY.dataset}`, {
@@ -95,7 +102,13 @@ export const handleSubmission = async (request, env, { fetcher = fetch, id = () 
     });
   } catch (error) {
     console.error('submission failed:', error.message);
-    return fail(502, 'Chưa lưu được thông tin. Vui lòng thử lại sau.');
+    // Chỉ báo "đã nhận" khi email dự phòng thật sự gửi được.
+    if (await mail(`Cần nhập tay: ${data.name}`, backupText(data, error.message))) return done();
+    return env.SANITY_SUBMIT_TOKEN
+      ? fail(502, 'Chưa lưu được thông tin. Vui lòng thử lại sau.')
+      : fail(503, 'Chức năng gửi thông tin chưa được bật. Vui lòng thử lại sau.');
   }
+  // Gửi email sau khi đã trả lời, người gửi không phải chờ.
+  waitUntil(mail(`Mới chờ duyệt: ${data.name}`, newEntryText(data)));
   return done();
 };

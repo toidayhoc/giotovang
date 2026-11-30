@@ -14,6 +14,10 @@
   },
   // Mỗi địa chỉ IP được gửi form tối đa 3 lần mỗi phút.
   "ratelimits": [{ "name": "SUBMIT_LIMIT", "namespace_id": "20261130", "simple": { "limit": 3, "period": 60 } }],
+  // Email báo cho admin (hộp thư nhận đặt trong secret NOTIFY_TO).
+  "send_email": [{ "name": "NOTIFY" }],
+  // 07:00 giờ Việt Nam mỗi ngày: nhắc mục chờ duyệt.
+  "triggers": { "crons": ["0 0 * * *"] },
   // Chỉ phục vụ trên domain chính, không mở địa chỉ workers.dev.
   "routes": [{ "pattern": "giotonganhvang.schoolsai.work", "custom_domain": true }],
   "workers_dev": false,

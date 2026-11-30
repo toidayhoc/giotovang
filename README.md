@@ -57,6 +57,23 @@ Không đạt thì xoá bản nháp và tài liệu liên hệ. Thông tin cá n
 
 Chống spam: ô bẫy, chỉ nhận từ chính domain, 3 lần mỗi phút cho mỗi IP, tối đa 100 nháp chờ duyệt.
 
+### Email báo
+
+| Khi nào | Nội dung |
+|---|---|
+| Có người gửi | Tên, tỉnh thành, địa chỉ, link tới mục chờ duyệt |
+| 07:00 mỗi ngày, nếu còn mục chưa đăng | Danh sách mục chờ duyệt |
+| Không lưu được vào Sanity | Toàn bộ nội dung form, để nhập tay |
+| Sáng không đọc được hàng chờ | Cảnh báo để mở Studio kiểm tra |
+
+Gửi bằng Cloudflare Email Routing của `toidayhoc.com`, từ `giotovang@toidayhoc.com`. Hộp thư nhận là secret `NOTIFY_TO` và phải là địa chỉ đã xác minh trong Email Routing. Đổi hộp thư:
+
+```bash
+npx wrangler secret put NOTIFY_TO
+```
+
+Thử lịch nhắc trên máy (`npx wrangler dev`): mở `/cdn-cgi/handler/scheduled`. Email chỉ được mô phỏng, không gửi thật.
+
 Bật form (một lần, sau khi Worker đã deploy):
 
 ```bash
