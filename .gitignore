@@ -8,3 +8,4 @@ dist
 .DS_Store
 studio/dist
 studio/.sanity
+.dev.vars

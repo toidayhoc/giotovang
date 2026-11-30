@@ -1,5 +1,0 @@
-# Không cho Google lập chỉ mục địa chỉ pages.dev, chỉ dùng domain chính.
-https://:project.pages.dev/*
-  X-Robots-Tag: noindex
-https://:version.:project.pages.dev/*
-  X-Robots-Tag: noindex

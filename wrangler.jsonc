@@ -1,0 +1,16 @@
+// Website tĩnh trên Cloudflare Workers + Static Assets (không có mã chạy phía server).
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "giotovang",
+  "account_id": "9894c19bea61205f902a5f7ab6cda468",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  },
+  // Chỉ phục vụ trên domain chính, không mở địa chỉ workers.dev.
+  "routes": [{ "pattern": "giotonganhvang.schoolsai.work", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": false
+}

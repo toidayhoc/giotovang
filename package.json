@@ -12,7 +12,8 @@
     "check": "astro check",
     "studio": "npm --prefix studio run dev",
     "drafts": "node --env-file=.env scripts/create-drafts.mjs",
-    "test": "node --test \"scripts/*.test.mjs\""
+    "test": "node --test \"scripts/*.test.mjs\"",
+    "deploy": "npm run build && wrangler deploy"
   },
   "dependencies": {
     "@portabletext/to-html": "^6.0.0",
@@ -24,6 +25,7 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "sharp": "^0.35.6",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "wrangler": "^4.169.1"
   }
 }
