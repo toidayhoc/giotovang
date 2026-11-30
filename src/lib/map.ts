@@ -59,7 +59,11 @@ export const markers = (temples: Temple[], distance = 30): Marker[] => {
   for (const temple of temples) {
     const [x, y] = project(temple.location.lng, temple.location.lat);
     const near = result.find((m) => Math.hypot(m.x - x, m.y - y) < distance);
-    if (near) near.items.push(temple);
+    if (near) {
+      near.items.push(temple);
+      // Khi dấu gộp nơi thờ của nhiều tỉnh thì ghi đủ tên.
+      if (!near.label.split(' · ').includes(temple.province)) near.label += ` · ${temple.province}`;
+    }
     else result.push({ x, y, label: temple.province, side: LEFT.has(temple.province) ? 'left' : 'right', items: [temple] });
   }
   return result;
