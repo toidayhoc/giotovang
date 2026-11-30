@@ -1,7 +1,10 @@
 // Nhắc mỗi sáng khi còn thông tin người đọc gửi chưa duyệt.
 // Dùng hẹn giờ của Durable Object (không tốn lượt cron của tài khoản): có mục mới thì đặt hẹn,
 // còn mục chờ thì tự hẹn tiếp sáng hôm sau, hết mục thì dừng.
+import { SITE_URL } from '../shared/config.js';
 import { REVIEW_URL } from './notify.js';
+import { listPending } from './photos.js';
+import { reviewUrl } from './sign.js';
 import { querySanity } from './sanity.js';
 
 const QUERY = `{
@@ -38,6 +41,24 @@ export const arm = async (storage, now = Date.now()) => {
   if ((await storage.getAlarm()) === null) await storage.setAlarm(nextMorning(now));
 };
 
+// Ảnh chờ duyệt: gửi kèm link mới cho từng lượt.
+export const remindPhotos = async (env, mail, now = Date.now()) => {
+  if (!env.PENDING) return false;
+  try {
+    const pending = await listPending(env);
+    if (!pending.length) return false;
+    const lines = await Promise.all(pending.slice(0, 20).map(async (m) =>
+      `- ${m.count} ảnh từ ${m.credit}:\n  ${await reviewUrl(env, SITE_URL, m.id, now)}`));
+    if (pending.length > lines.length) lines.push(`… và ${pending.length - lines.length} lượt khác`);
+    await mail(`Còn ${pending.length} lượt ảnh chờ duyệt`, lines.join('\n'));
+  } catch (error) {
+    console.error('photo reminder failed:', error.message);
+    await mail('Không kiểm tra được ảnh chờ duyệt', `Sáng nay hệ thống không đọc được kho ảnh chờ duyệt (${error.message}).`);
+  }
+  return true;
+};
+
 export const onAlarm = async (storage, env, mail, { now = Date.now(), fetcher = fetch } = {}) => {
-  if (await remind(env, mail, fetcher)) await storage.setAlarm(nextMorning(now));
+  const results = [await remind(env, mail, fetcher), await remindPhotos(env, mail, now)];
+  if (results.some(Boolean)) await storage.setAlarm(nextMorning(now));
 };

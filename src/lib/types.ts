@@ -54,8 +54,14 @@ export interface Temple {
 
 export interface Photo {
   _id: string;
+  _createdAt: string;
   title: string;
-  image: SanityImage;
+  image?: SanityImage;
+  url?: string;
+  thumbUrl?: string;
+  place?: string;
+  order?: number;
+  fromReader?: boolean;
   period?: string;
   credit: string;
   license: string;

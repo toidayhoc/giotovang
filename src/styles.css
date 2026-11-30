@@ -148,6 +148,21 @@ h1, h2, h3 { font-family: var(--serif); line-height: 1.22; font-weight: 600; tex
 .lightbox form { text-align: right; margin-bottom: .5rem; }
 .lightbox button { border: 1px solid var(--gold); background: transparent; color: var(--gold-soft); padding: .25rem .9rem; border-radius: 2rem; font: .85rem var(--sans); cursor: pointer; }
 
+/* Thư viện và gửi ảnh */
+.gallery.even figure:first-child { grid-column: auto; grid-row: auto; }
+.gallery.even figure:first-child .shot { flex: none; min-height: 0; position: static; }
+.gallery.even figure:first-child .shot img { position: static; height: auto; }
+.gallery-actions { display: flex; flex-wrap: wrap; gap: .9rem; margin: 2rem 0 0; }
+.button.outline { background: transparent; color: var(--gold-ink); border-color: var(--gold-ink); }
+.pager { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; padding-block: 2rem; }
+.pager a, .pager span { min-width: 2.5rem; padding: .35rem .7rem; text-align: center; border: 1px solid var(--line); border-radius: .25rem; text-decoration: none; }
+.pager span { background: var(--lacquer); color: var(--gold-soft); border-color: var(--lacquer); }
+.picked { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; gap: 1rem; }
+.picked li { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: .25rem 1rem; align-items: start; border-top: 1px solid var(--line); padding-top: 1rem; }
+.picked img { grid-row: span 2; width: 6rem; height: 6rem; object-fit: cover; border-radius: .25rem; }
+.picked label { margin-top: 0; }
+.picked button { justify-self: start; }
+
 /* Bài viết */
 .cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(19rem, 100%), 1fr)); gap: 1.75rem; }
 .card { position: relative; display: flex; flex-direction: column; background: #fffdf8; border: 1px solid var(--line); border-radius: .3rem; overflow: hidden; transition: transform .2s, box-shadow .2s; }

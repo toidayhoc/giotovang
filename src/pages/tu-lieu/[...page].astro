@@ -1,0 +1,39 @@
+---
+import type { GetStaticPaths, Page } from 'astro';
+import { SITE_NAME } from '../../../shared/config.js';
+import PhotoGallery from '../../components/PhotoGallery.astro';
+import Base from '../../layouts/Base.astro';
+import { getContent } from '../../lib/content';
+import { newestFirst } from '../../lib/photos';
+import type { Photo } from '../../lib/types';
+
+export const getStaticPaths = (async ({ paginate }) => {
+  const { photos } = await getContent();
+  return paginate(newestFirst(photos), { pageSize: 12 });
+}) satisfies GetStaticPaths;
+
+interface Props {
+  page: Page<Photo>;
+}
+const { page } = Astro.props;
+const suffix = page.currentPage > 1 ? ` – trang ${page.currentPage}` : '';
+const href = (n: number) => (n === 1 ? '/tu-lieu/' : `/tu-lieu/${n}/`);
+---
+
+<Base title={`Hình ảnh tư liệu${suffix} | ${SITE_NAME}`} description={`Thư viện ảnh tư liệu về nghề kim hoàn và nơi thờ Tổ nghề, có ghi tác giả${suffix}.`}>
+  <div class="page-head">
+    <div class="narrow">
+      <p class="eyebrow">Thư viện</p>
+      <h1>Hình ảnh tư liệu{suffix}</h1>
+      <p><a href="/dong-gop-anh/">Đóng góp ảnh của bạn</a></p>
+    </div>
+  </div>
+  <PhotoGallery photos={page.data} page />
+  {page.lastPage > 1 && (
+    <nav class="pager wrap" aria-label="Phân trang">
+      {Array.from({ length: page.lastPage }, (_, i) => i + 1).map((n) =>
+        n === page.currentPage ? <span aria-current="page">{n}</span> : <a href={href(n)}>{n}</a>,
+      )}
+    </nav>
+  )}
+</Base>

@@ -1,4 +1,4 @@
-// Website tĩnh trên Cloudflare Workers + Static Assets. Mã server chỉ xử lý /api/*.
+// Website tĩnh trên Cloudflare Workers + Static Assets. Mã server chỉ xử lý /api/* và /duyet/*.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "giotovang",
@@ -7,7 +7,7 @@
   "main": "worker/index.js",
   "assets": {
     "binding": "ASSETS",
-    "run_worker_first": ["/api/*"],
+    "run_worker_first": ["/api/*", "/duyet/*"],
     "directory": "./dist",
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash"
@@ -19,6 +19,11 @@
   // Hẹn giờ nhắc mục chờ duyệt (xem worker/reminder.js).
   "durable_objects": { "bindings": [{ "name": "REMINDER", "class_name": "Reminder" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Reminder"] }],
+  // Ảnh đóng góp: kho chờ duyệt không công khai; kho đã duyệt có tên miền anh-giotovang.schoolsai.work.
+  "r2_buckets": [
+    { "binding": "PENDING", "bucket_name": "giotovang-cho-duyet" },
+    { "binding": "PUBLIC", "bucket_name": "giotovang-anh" }
+  ],
   // Chỉ phục vụ trên domain chính, không mở địa chỉ workers.dev.
   "routes": [{ "pattern": "giotonganhvang.schoolsai.work", "custom_domain": true }],
   "workers_dev": false,

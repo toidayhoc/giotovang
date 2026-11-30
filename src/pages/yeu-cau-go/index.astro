@@ -1,0 +1,35 @@
+---
+import { SITE_NAME } from '../../../shared/config.js';
+import Base from '../../layouts/Base.astro';
+---
+
+<Base title={`Yêu cầu gỡ ảnh | ${SITE_NAME}`} description="Yêu cầu gỡ một ảnh trong thư viện tư liệu." noindex>
+  <div class="page-head">
+    <div class="narrow">
+      <p class="eyebrow"><a href="/tu-lieu/">Tư liệu</a></p>
+      <h1>Yêu cầu gỡ ảnh</h1>
+      <p>Cho chúng tôi biết lý do. Ban quản trị sẽ xem và phản hồi.</p>
+    </div>
+  </div>
+  <div class="narrow">
+    <form class="form" method="post" action="/api/go-anh">
+      <fieldset>
+        <legend>Thông tin</legend>
+        <label for="photo">Mã ảnh *</label>
+        <input id="photo" name="photo" type="text" required maxlength="80" />
+        <p class="help">Tự điền khi bạn bấm “Yêu cầu gỡ” dưới ảnh.</p>
+        <label for="reason">Lý do *</label>
+        <textarea id="reason" name="reason" rows="4" required minlength="10" maxlength="500"></textarea>
+        <label for="senderContact">Điện thoại hoặc email của bạn *</label>
+        <input id="senderContact" name="senderContact" type="text" required maxlength="120" />
+      </fieldset>
+      <div class="trap" aria-hidden="true"><label>Để trống ô này <input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
+      <button class="button" type="submit">Gửi yêu cầu</button>
+    </form>
+  </div>
+</Base>
+
+<script>
+  const photo = new URLSearchParams(location.search).get('anh');
+  if (photo) document.querySelector<HTMLInputElement>('#photo')!.value = photo.slice(0, 80);
+</script>

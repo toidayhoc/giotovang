@@ -2,6 +2,7 @@
 import { SANITY } from '../shared/config.js';
 import { kindTitle } from '../shared/temples.js';
 import { FIELDS, parseLocation, validate } from '../shared/submission.js';
+import { failer, guard, succeed } from './http.js';
 import { REVIEW_URL } from './notify.js';
 import { querySanity, sanity } from './sanity.js';
 
@@ -55,33 +56,15 @@ const backupText = (data, reason) =>
     ...Object.entries(FIELDS).filter(([key]) => data[key]).map(([key, field]) => `${field.label}: ${key === 'kind' ? kindTitle(data[key]) : data[key]}`),
   ].join('\n');
 
-const page = (title, items) =>
-  `<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>${title}</title><body style="font-family:system-ui;max-width:36rem;margin:3rem auto;padding:0 1rem"><h1>${title}</h1><ul>${items.map((i) => `<li>${i}</li>`).join('')}</ul><p>Bấm nút Quay lại của trình duyệt để sửa.</p></body></html>`;
-
 export const handleSubmission = async (
   request,
   env,
   { fetcher = fetch, id = () => crypto.randomUUID().replaceAll('-', '').slice(0, 20), mail = async () => false, schedule = async () => {}, waitUntil = () => {} } = {},
 ) => {
-  const url = new URL(request.url);
-  const wantsJson = (request.headers.get('Accept') ?? '').includes('application/json');
-  // Lỗi chỉ chứa câu chữ cố định của hệ thống, không lặp lại dữ liệu người gửi.
-  const fail = (status, message, errors) =>
-    wantsJson
-      ? Response.json({ ok: false, message, errors }, { status })
-      : new Response(page(message, Object.values(errors ?? {})), { status, headers: { 'Content-Type': 'text/html; charset=utf-8' } });
-  const done = () =>
-    wantsJson ? Response.json({ ok: true }) : Response.redirect(new URL('/gui-noi-tho/da-nhan/', url).href, 303);
-
-  if (request.method !== 'POST') return new Response('Method Not Allowed', { status: 405, headers: { Allow: 'POST' } });
-  // Chỉ nhận form gửi từ chính website này.
-  if (request.headers.get('Origin') !== url.origin) return fail(403, 'Yêu cầu không hợp lệ.');
-  if (!(request.headers.get('Content-Type') ?? '').startsWith('application/x-www-form-urlencoded'))
-    return fail(415, 'Định dạng không được hỗ trợ.');
-
-  const ip = request.headers.get('CF-Connecting-IP') ?? 'unknown';
-  if (env.SUBMIT_LIMIT && !(await env.SUBMIT_LIMIT.limit({ key: ip })).success)
-    return fail(429, 'Bạn gửi quá nhanh. Vui lòng thử lại sau ít phút.');
+  const fail = failer(request);
+  const done = () => succeed(request, '/gui-noi-tho/da-nhan/');
+  const refused = await guard(request, env, 'application/x-www-form-urlencoded');
+  if (refused) return refused;
 
   const body = await request.text();
   if (body.length > MAX_BODY) return fail(413, 'Nội dung quá dài.');

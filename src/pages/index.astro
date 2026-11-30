@@ -7,6 +7,7 @@ import PostCards from '../components/PostCards.astro';
 import TempleMap from '../components/TempleMap.astro';
 import Base from '../layouts/Base.astro';
 import { getContent } from '../lib/content';
+import { newestFirst } from '../lib/photos';
 
 const { posts, ceremonies, temples, photos, home } = await getContent();
 // "Hôm nay" tính tại lúc build, theo giờ Việt Nam.
@@ -28,7 +29,7 @@ const description = 'Giỗ Tổ nghề kim hoàn Việt Nam: lịch giỗ Tổ, 
   )}
 
   <TempleMap temples={temples} />
-  <PhotoGallery photos={photos} />
+  <PhotoGallery photos={newestFirst(photos).slice(0, 6)} total={photos.length} />
 
   <section id="bai-viet" class="section">
     <div class="wrap">

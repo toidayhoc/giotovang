@@ -1,0 +1,14 @@
+---
+import { SITE_NAME } from '../../../shared/config.js';
+import Base from '../../layouts/Base.astro';
+---
+
+<Base title={`Đã nhận ảnh | ${SITE_NAME}`} description="Ảnh của bạn đã được gửi." noindex>
+  <div class="page-head">
+    <div class="narrow">
+      <h1>Đã nhận ảnh</h1>
+      <p>Cảm ơn bạn. Ảnh chỉ hiện trên web sau khi ban quản trị duyệt. Ảnh chưa được duyệt sau 60 ngày sẽ được xoá.</p>
+      <p><a href="/tu-lieu/">Xem thư viện</a> · <a href="/dong-gop-anh/">Gửi thêm ảnh</a></p>
+    </div>
+  </div>
+</Base>

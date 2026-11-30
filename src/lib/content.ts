@@ -25,8 +25,8 @@ const QUERY = `{
   "temples": *[_type == "temple" && defined(name) && defined(location.lat) && defined(location.lng)] | order(location.lat desc){
     _id, name, kind, province, address, location, approximate, honoree, ceremonyDay, summary, sources
   },
-  "photos": *[_type == "photo" && defined(image.asset) && defined(title)] | order(coalesce(order, 999) asc, _createdAt asc){
-    _id, title, image, period, credit, license, licenseUrl, sourceUrl
+  "photos": *[_type == "photo" && (defined(image.asset) || defined(url)) && defined(title)] | order(_createdAt desc){
+    _id, _createdAt, title, image, url, thumbUrl, place, order, fromReader, period, credit, license, licenseUrl, sourceUrl
   },
   "home": *[_type == "homeSettings" && _id == "homeSettings"][0]{
     heroTitle, heroText, "heroVideoUrl": heroVideo.asset->url, heroPoster

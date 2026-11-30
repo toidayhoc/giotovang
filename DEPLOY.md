@@ -11,6 +11,28 @@ Site <https://giotonganhvang.schoolsai.work> chạy trên Cloudflare Workers + S
 
 Cấu hình build (Worker → **Settings → Builds**): build `npm run build`, deploy `npx wrangler deploy`, thư mục gốc `/`, token `giotovang build token`, tắt preview builds. Phiên bản Node lấy từ `.nvmrc`. Không cần `SANITY_WRITE_TOKEN` trên Cloudflare. Form gửi nơi thờ dùng secret riêng `SANITY_SUBMIT_TOKEN` (đặt bằng `npm run form:secret`, giữ nguyên qua các lần build).
 
+## Kho ảnh R2 (tạo một lần, trước khi deploy mã có `r2_buckets`)
+
+```bash
+npx wrangler r2 bucket create giotovang-cho-duyet
+```
+
+```bash
+npx wrangler r2 bucket create giotovang-anh
+```
+
+```bash
+npx wrangler r2 bucket lifecycle add giotovang-cho-duyet xoa-sau-60-ngay --expire-days 60
+```
+
+Gắn tên miền cho kho ảnh đã duyệt (ZONE_ID là mã zone `schoolsai.work`):
+
+```bash
+npx wrangler r2 bucket domain add giotovang-anh --domain anh-giotovang.schoolsai.work --zone-id ZONE_ID --min-tls 1.2
+```
+
+Không bật tên miền công khai cho `giotovang-cho-duyet`.
+
 ## Webhook Sanity
 
 <https://www.sanity.io/manage/project/5f8qkdk3/api/webhooks>

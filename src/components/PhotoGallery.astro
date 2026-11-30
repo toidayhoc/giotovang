@@ -1,48 +1,57 @@
 ---
-import { imageUrl } from '../lib/render';
+import { photoSources } from '../lib/photos';
 import type { Photo } from '../lib/types';
 
 interface Props {
   photos: Photo[];
+  /** Đang ở trang thư viện: không lặp lại tiêu đề và nút. */
+  page?: boolean;
+  total?: number;
 }
-const { photos } = Astro.props;
+const { photos, page, total = photos.length } = Astro.props;
 ---
 
 <section id="tu-lieu" class="section paper-deep">
   <div class="wrap">
-    <header class="section-head">
-      <p class="eyebrow">Tư liệu</p>
-      <h2>Hình ảnh tư liệu</h2>
-      <p>Xưởng thợ xưa, phố nghề và nơi thờ Tổ. Mỗi ảnh ghi rõ tác giả và giấy phép.</p>
-    </header>
+    {!page && (
+      <header class="section-head">
+        <p class="eyebrow">Tư liệu</p>
+        <h2>Hình ảnh tư liệu</h2>
+        <p>Xưởng thợ xưa, phố nghề và nơi thờ Tổ. Mỗi ảnh ghi rõ tác giả và quyền sử dụng.</p>
+      </header>
+    )}
     {photos.length === 0 ? (
       <p class="empty">Ảnh tư liệu đang được sưu tầm và kiểm tra quyền sử dụng.</p>
     ) : (
-      <div class="gallery">
-        {photos.map((p, i) => (
-          <figure>
-            <a class="shot" href={imageUrl(p.image, 1600)} data-caption={[p.title, p.period].filter(Boolean).join(', ')}>
-              <img
-                src={imageUrl(p.image, i === 0 ? 1200 : 700, i === 0 ? 900 : 525)}
-                alt={p.title}
-                width={i === 0 ? 1200 : 700}
-                height={i === 0 ? 900 : 525}
-                loading="lazy"
-                decoding="async"
-              />
-            </a>
-            <figcaption>
-              <strong>{p.title}</strong>
-              <small>
-                {p.period && `${p.period} · `}
-                {p.sourceUrl ? <a href={p.sourceUrl} rel="noopener">{p.credit}</a> : p.credit}
-                {' · '}
-                {p.licenseUrl ? <a href={p.licenseUrl} rel="license noopener">{p.license}</a> : p.license}
-              </small>
-            </figcaption>
-          </figure>
-        ))}
+      <div class:list={['gallery', { even: page }]}>
+        {photos.map((p, i) => {
+          const featured = !page && i === 0;
+          const { large, shown } = photoSources(p, featured);
+          return (
+            <figure>
+              <a class="shot" href={large} data-caption={[p.title, p.period].filter(Boolean).join(', ')}>
+                <img src={shown} alt={p.title} width={featured ? 1200 : 700} height={featured ? 900 : 525} loading="lazy" decoding="async" />
+              </a>
+              <figcaption>
+                <strong>{p.title}</strong>
+                <small>
+                  {[p.place, p.period].filter(Boolean).map((x) => `${x} · `)}
+                  {p.sourceUrl ? <a href={p.sourceUrl} rel="noopener">{p.credit}</a> : p.credit}
+                  {' · '}
+                  {p.licenseUrl ? <a href={p.licenseUrl} rel="license noopener">{p.license}</a> : p.license}
+                  {p.fromReader && <>{' · '}<a href={`/yeu-cau-go/?anh=${encodeURIComponent(p._id)}`} rel="nofollow">Yêu cầu gỡ</a></>}
+                </small>
+              </figcaption>
+            </figure>
+          );
+        })}
       </div>
+    )}
+    {!page && (
+      <p class="gallery-actions">
+        {total > photos.length && <a class="button" href="/tu-lieu/">Xem tất cả {total} ảnh</a>}
+        <a class="button outline" href="/dong-gop-anh/">Đóng góp ảnh</a>
+      </p>
     )}
   </div>
   <dialog class="lightbox" aria-label="Xem ảnh lớn">

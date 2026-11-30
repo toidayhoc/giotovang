@@ -82,6 +82,28 @@ npm run form:secret
 
 Lệnh tạo token Sanity `giotovang-form` và lưu thẳng thành secret `SANITY_SUBMIT_TOKEN` của Worker.
 
+## Ảnh người đọc đóng góp
+
+| Bước | Diễn ra ở đâu |
+|---|---|
+| Gửi | `/dong-gop-anh/`: trình duyệt thu nhỏ ảnh (2000 px và 640 px), bỏ EXIF, tối đa 10 ảnh một lượt |
+| Chờ duyệt | Kho R2 riêng tư `giotovang-cho-duyet`; Worker lọc lại JPEG và bỏ dữ liệu mô tả |
+| Duyệt | Link trong email: chọn ảnh rồi **Duyệt** hoặc **Từ chối**. Link có chữ ký, hết hạn sau 30 ngày; email nhắc mỗi sáng kèm link mới |
+| Đăng | Ảnh được chọn sang kho `giotovang-anh` (`anh-giotovang.schoolsai.work`), tạo mục **Ảnh tư liệu** đã Publish |
+| Hiển thị | Trang chủ 6 ảnh, `/tu-lieu/` chia 12 ảnh một trang |
+
+Đừng chuyển tiếp email duyệt. Đổi token Sanity của form thì mọi link cũ hết hiệu lực.
+
+**Gỡ ảnh:** trong 30 ngày, mở lại link duyệt và bấm **Gỡ các ảnh này**. Sau đó, hoặc khi gỡ từng ảnh:
+
+```bash
+npm run anh:go -- photo-gui-MÃ-ẢNH
+```
+
+Lệnh trên chỉ xem trước; thêm `--xoa` để xoá thật. Xoá mục trong Studio chỉ ẩn ảnh khỏi web, tệp vẫn còn trong kho.
+
+Giới hạn: 40 lượt chờ duyệt; tệp trong kho chờ duyệt tự xoá sau 60 ngày (gồm cả thông tin liên hệ).
+
 ## Tạo nháp bằng script
 
 Mỗi bài là một tệp trong `content/drafts/`:
