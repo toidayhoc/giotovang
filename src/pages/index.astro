@@ -35,6 +35,7 @@ const description = 'Giỗ Tổ nghề kim hoàn Việt Nam: lịch giỗ Tổ, 
     <div class="wrap">
       <header class="section-head"><p class="eyebrow">Bài viết</p><h2>Bài viết mới cập nhật</h2></header>
       {posts.length ? <PostCards posts={posts.slice(0, 6)} /> : <p class="empty">Nội dung đang được biên soạn.</p>}
+      {posts.length > 0 && <p class="gallery-actions"><a class="button" href="/bai-viet/">Xem tất cả {posts.length} bài viết</a></p>}
     </div>
   </section>
 </Base>

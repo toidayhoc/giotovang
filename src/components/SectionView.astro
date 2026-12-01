@@ -1,0 +1,36 @@
+---
+import { SITE_NAME, SITE_URL } from '../../shared/config.js';
+import Base from '../layouts/Base.astro';
+import { breadcrumbData } from '../lib/posts';
+import type { Post } from '../lib/types';
+import Breadcrumbs from './Breadcrumbs.astro';
+import PostCards from './PostCards.astro';
+
+interface Props {
+  section: { slug: string; title: string; description: string; posts: Post[] };
+}
+const { section } = Astro.props;
+const trail = [{ name: 'Trang chủ', href: '/' }, { name: 'Bài viết', href: '/bai-viet/' }];
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'CollectionPage', name: section.title, url: `${SITE_URL}/${section.slug}/` },
+    breadcrumbData([...trail, { name: section.title, href: `/${section.slug}/` }]),
+  ],
+};
+---
+
+<Base title={`${section.title} | ${SITE_NAME}`} description={section.description} jsonLd={jsonLd}>
+  <div class="page-head">
+    <div class="wrap">
+      <Breadcrumbs items={trail} />
+      <h1>{section.title}</h1>
+      <p>{section.description}</p>
+    </div>
+  </div>
+  <section class="section">
+    <div class="wrap">
+      <PostCards posts={section.posts} />
+    </div>
+  </section>
+</Base>

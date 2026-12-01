@@ -1,0 +1,83 @@
+---
+import { SITE_NAME, SITE_URL } from '../../shared/config.js';
+import { placeName } from '../../shared/places.js';
+import { sectionOf } from '../../shared/sections.js';
+import Base from '../layouts/Base.astro';
+import { vnDate } from '../lib/format';
+import { breadcrumbData, relatedPosts } from '../lib/posts';
+import { renderBody, shareImageUrl, imageUrl } from '../lib/render';
+import type { Ceremony, Post } from '../lib/types';
+import Breadcrumbs from './Breadcrumbs.astro';
+import CeremonyTable from './CeremonyTable.astro';
+
+interface Props {
+  post: Post;
+  posts: Post[];
+  ceremonies: Ceremony[];
+}
+const { post, posts, ceremonies } = Astro.props;
+const { year, place } = post.calendar ?? {};
+const rows = ceremonies.filter((c) => (!year || c.year === year) && (!place || c.place === place));
+const caption = ['Lịch lễ', place && `tại ${placeName(place)}`, year && `năm ${year}`].filter(Boolean).join(' ');
+const others = relatedPosts(post, posts);
+const section = sectionOf(post.path);
+const trail = [
+  { name: 'Trang chủ', href: '/' },
+  { name: 'Bài viết', href: '/bai-viet/' },
+  ...(section ? [{ name: section.title, href: `/${section.slug}/` }] : []),
+];
+const share = post.mainImage?.asset ? shareImageUrl(post.mainImage) : undefined;
+const description = post.seoDescription || post.excerpt;
+const article = {
+  '@type': 'Article',
+  headline: post.title,
+  description,
+  datePublished: post.publishedAt,
+  dateModified: post._updatedAt,
+  mainEntityOfPage: `${SITE_URL}/${post.path}/`,
+  ...(share && { image: [share] }),
+};
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [article, breadcrumbData([...trail, { name: post.title, href: `/${post.path}/` }])],
+};
+---
+
+<Base title={post.seoTitle || `${post.title} | ${SITE_NAME}`} description={description} image={share} type="article" jsonLd={jsonLd}>
+  <div class="page-head">
+    <div class="narrow">
+      <Breadcrumbs items={trail} />
+      <h1>{post.title}</h1>
+      <p class="meta">Cập nhật <time datetime={post._updatedAt}>{vnDate(post._updatedAt)}</time></p>
+    </div>
+  </div>
+  <article class="narrow prose">
+    {post.mainImage?.asset && <img src={imageUrl(post.mainImage, 800, 450)} alt={post.mainImage.alt ?? ''} width="800" height="450" />}
+    {(year || place) && <CeremonyTable ceremonies={rows} caption={caption} />}
+    <Fragment set:html={renderBody(post.body)} />
+    {
+      post.sources?.length ? (
+        <section>
+          <h2>Nguồn tham khảo</h2>
+          <ul>
+            {post.sources.map((s) => <li>{s.url ? <a href={s.url}>{s.title}</a> : s.title}</li>)}
+          </ul>
+        </section>
+      ) : null
+    }
+  </article>
+  {
+    others.length > 0 && (
+      <nav class="narrow related" aria-label="Bài khác">
+        <h2>Bài khác</h2>
+        <ul>
+          {others.map((p) => (
+            <li>
+              <a href={`/${p.path}/`}>{p.title}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    )
+  }
+</Base>

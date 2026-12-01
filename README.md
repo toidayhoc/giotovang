@@ -104,6 +104,12 @@ Lệnh trên chỉ xem trước; thêm `--xoa` để xoá thật. Xoá mục tro
 
 Giới hạn: 40 lượt chờ duyệt; tệp trong kho chờ duyệt tự xoá sau 60 ngày (gồm cả thông tin liên hệ).
 
+## Danh sách bài và cụm
+
+- `/bai-viet/` liệt kê mọi bài, 12 bài một trang.
+- Bài có đường dẫn `<cụm>/<tên>` thuộc cụm khai báo trong `shared/sections.js`; cụm có bài sẽ tự có trang `/<cụm>/`. Ví dụ `lang-nghe/dinh-cong` nằm trong `/lang-nghe/`.
+- Đường dẫn một đoạn (ví dụ `to-nghe-kim-hoan`) không thuộc cụm nào. Không đặt đường dẫn bài trùng tên cụm.
+
 ## Tạo nháp bằng script
 
 Mỗi bài là một tệp trong `content/drafts/`:

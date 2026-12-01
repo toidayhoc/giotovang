@@ -1,0 +1,56 @@
+---
+import { SITE_NAME } from '../../../shared/config.js';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import PostCards from '../../components/PostCards.astro';
+import Base from '../../layouts/Base.astro';
+import { getContent } from '../../lib/content';
+import { activeSections } from '../../lib/posts';
+import type { Post } from '../../lib/types';
+
+// Tự chia trang để /bai-viet/ vẫn tồn tại khi chưa có bài nào.
+export async function getStaticPaths() {
+  // getStaticPaths chạy tách biệt nên hằng số phải khai báo bên trong.
+  const SIZE = 12;
+  const { posts } = await getContent();
+  const pages = Math.max(1, Math.ceil(posts.length / SIZE));
+  return Array.from({ length: pages }, (_, i) => ({
+    params: { page: i === 0 ? undefined : String(i + 1) },
+    props: { number: i + 1, pages, items: posts.slice(i * SIZE, (i + 1) * SIZE), sections: activeSections(posts) },
+  }));
+}
+
+interface Props {
+  number: number;
+  pages: number;
+  items: Post[];
+  sections: ReturnType<typeof activeSections>;
+}
+const { number, pages, items, sections } = Astro.props;
+const suffix = number > 1 ? ` – trang ${number}` : '';
+const href = (n: number) => (n === 1 ? '/bai-viet/' : `/bai-viet/${n}/`);
+---
+
+<Base title={`Bài viết${suffix} | ${SITE_NAME}`} description={`Tất cả bài viết về giỗ Tổ nghề kim hoàn, nơi thờ Tổ, làng nghề và kiến thức vàng bạc${suffix}.`}>
+  <div class="page-head">
+    <div class="wrap">
+      <Breadcrumbs items={[{ name: 'Trang chủ', href: '/' }]} />
+      <h1>Bài viết{suffix}</h1>
+      <p>Giỗ Tổ nghề kim hoàn, nơi thờ Tổ, làng nghề và kiến thức vàng bạc.</p>
+    </div>
+  </div>
+  <section class="section">
+    <div class="wrap">
+      {sections.length > 0 && (
+        <ul class="sections" aria-label="Chủ đề">
+          {sections.map((s) => <li><a href={`/${s.slug}/`}>{s.title} ({s.posts.length})</a></li>)}
+        </ul>
+      )}
+      {items.length ? <PostCards posts={items} /> : <p class="empty">Nội dung đang được biên soạn.</p>}
+    </div>
+  </section>
+  {pages > 1 && (
+    <nav class="pager wrap" aria-label="Phân trang">
+      {Array.from({ length: pages }, (_, i) => i + 1).map((n) => (n === number ? <span aria-current="page">{n}</span> : <a href={href(n)}>{n}</a>))}
+    </nav>
+  )}
+</Base>

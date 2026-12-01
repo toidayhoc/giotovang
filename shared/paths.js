@@ -1,9 +1,11 @@
+import { SECTIONS } from './sections.js';
+
 // Đường dẫn bài viết không có dấu "/" ở đầu và cuối, ví dụ "lich-gio-to/2027".
 export const PATH_PATTERN = /^[a-z0-9]+(-[a-z0-9]+)*(\/[a-z0-9]+(-[a-z0-9]+)*)*$/;
 
 // Trùng với trang hoặc tệp mà website tự tạo.
-export const RESERVED_PATHS = ['404', 'index', 'gui-noi-tho', 'dong-gop-anh', 'tu-lieu', 'yeu-cau-go'];
-const RESERVED_PREFIXES = ['api/', 'duyet/', 'gui-noi-tho/', 'dong-gop-anh/', 'tu-lieu/', 'yeu-cau-go/'];
+export const RESERVED_PATHS = ['404', 'index', 'gui-noi-tho', 'dong-gop-anh', 'tu-lieu', 'yeu-cau-go', 'bai-viet', ...SECTIONS.map((s) => s.slug)];
+const RESERVED_PREFIXES = ['api/', 'duyet/', 'gui-noi-tho/', 'dong-gop-anh/', 'tu-lieu/', 'yeu-cau-go/', 'bai-viet/'];
 
 export const pathError = (value) => {
   if (!value) return 'Cần nhập đường dẫn';
