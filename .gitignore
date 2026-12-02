@@ -11,3 +11,5 @@ studio/.sanity
 .dev.vars
 # Kế hoạch nội bộ, không đưa lên repo công khai
 ke-hoach/
+video/out/
+video/public/giong/

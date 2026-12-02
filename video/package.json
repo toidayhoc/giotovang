@@ -1,0 +1,21 @@
+{
+  "name": "giotovang-video",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "voice": "node scripts/voice.mjs",
+    "stills": "node scripts/stills.mjs",
+    "render": "remotion render src/index.ts Video out/video.mp4",
+    "studio": "remotion studio src/index.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/playfair-display": "^5.3.0",
+    "@fontsource/be-vietnam-pro": "^5.3.0",
+    "@remotion/bundler": "^4.0.548",
+    "@remotion/cli": "^4.0.548",
+    "@remotion/renderer": "^4.0.548",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.548"
+  }
+}

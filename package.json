@@ -16,7 +16,8 @@
     "test": "node --test \"scripts/*.test.mjs\"",
     "deploy": "npm run build && wrangler deploy",
     "form:secret": "node scripts/set-form-secret.mjs",
-    "anh:go": "node --env-file=.env scripts/remove-photo.mjs"
+    "anh:go": "node --env-file=.env scripts/remove-photo.mjs",
+    "drafts:lich-2027": "node --env-file=.env scripts/post-lich-2027.mjs"
   },
   "dependencies": {
     "@fontsource-variable/playfair-display": "^5.3.0",

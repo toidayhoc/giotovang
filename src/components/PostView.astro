@@ -2,10 +2,11 @@
 import { SITE_NAME, SITE_URL } from '../../shared/config.js';
 import { placeName } from '../../shared/places.js';
 import { sectionOf } from '../../shared/sections.js';
+import { youtubeId } from '../../shared/youtube.js';
 import Base from '../layouts/Base.astro';
 import { vnDate } from '../lib/format';
 import { breadcrumbData, relatedPosts } from '../lib/posts';
-import { renderBody, shareImageUrl, imageUrl } from '../lib/render';
+import { renderBody, shareImageUrl, imageUrl, type Video } from '../lib/render';
 import type { Ceremony, Post } from '../lib/types';
 import Breadcrumbs from './Breadcrumbs.astro';
 import CeremonyTable from './CeremonyTable.astro';
@@ -37,9 +38,19 @@ const article = {
   mainEntityOfPage: `${SITE_URL}/${post.path}/`,
   ...(share && { image: [share] }),
 };
+const videos = (post.body as unknown as (Video & { _type: string })[])
+  .filter((b) => b._type === 'youtube' && youtubeId(b.url))
+  .map((v) => ({
+    '@type': 'VideoObject',
+    name: v.title,
+    description: v.caption || description,
+    thumbnailUrl: [`https://i.ytimg.com/vi/${youtubeId(v.url)}/hqdefault.jpg`],
+    uploadDate: v.uploadDate || post.publishedAt,
+    embedUrl: `https://www.youtube-nocookie.com/embed/${youtubeId(v.url)}`,
+  }));
 const jsonLd = {
   '@context': 'https://schema.org',
-  '@graph': [article, breadcrumbData([...trail, { name: post.title, href: `/${post.path}/` }])],
+  '@graph': [article, ...videos, breadcrumbData([...trail, { name: post.title, href: `/${post.path}/` }])],
 };
 ---
 

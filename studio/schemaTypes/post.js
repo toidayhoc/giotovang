@@ -55,6 +55,7 @@ export const post = defineType({
       type: 'array',
       of: [
         defineArrayMember({ type: 'block' }),
+        defineArrayMember({ type: 'youtube' }),
         defineArrayMember({
           type: 'image',
           options: { hotspot: true },

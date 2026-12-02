@@ -110,6 +110,20 @@ Giới hạn: 40 lượt chờ duyệt; tệp trong kho chờ duyệt tự xoá 
 - Bài có đường dẫn `<cụm>/<tên>` thuộc cụm khai báo trong `shared/sections.js`; cụm có bài sẽ tự có trang `/<cụm>/`. Ví dụ `lang-nghe/dinh-cong` nằm trong `/lang-nghe/`.
 - Đường dẫn một đoạn (ví dụ `to-nghe-kim-hoan`) không thuộc cụm nào. Không đặt đường dẫn bài trùng tên cụm.
 
+## Ảnh và video của bài (Remotion)
+
+Mã trong `video/`. Chạy trong thư mục đó, đặt `BROWSER` trỏ tới Google Chrome đã cài:
+
+| Lệnh | Kết quả |
+|---|---|
+| `npm run voice` | Giọng đọc tiếng Việt (macOS `say`, giọng Linh) từ `content/kich-ban.json` |
+| `BROWSER="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" npm run stills` | Ảnh bìa, infographic và ảnh trong bài tại `out/anh/` |
+| `npm run render` | Video (thêm `-- --browser-executable=… --chrome-mode=chrome-for-testing`) |
+
+Video nhúng vào bài bằng khối **Video YouTube** trong Studio; dùng chế độ Công khai hoặc Không công khai.
+
+Bài lịch 2027: `npm run drafts:lich-2027 -- --video <liên kết>` (ghi đè bản nháp, không Publish).
+
 ## Tạo nháp bằng script
 
 Mỗi bài là một tệp trong `content/drafts/`:
